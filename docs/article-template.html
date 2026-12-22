@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Template for a future technical article. Copy to articles/<slug>.html (outside docs/, which is not deployed),
+     replace every {{PLACEHOLDER}}, add the URL to sitemap.xml via tools/build.py, then request indexing in Search Console. -->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ARTICLE TITLE, ≤ 60 chars}} | Mohammad Alsharawi</title>
+  <meta name="description" content="{{ONE UNIQUE SENTENCE, 110–160 chars, what the reader will learn}}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://mohammad-alsharawi-portfolio.vercel.app/articles/{{slug}}.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ARTICLE TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="https://mohammad-alsharawi-portfolio.vercel.app/articles/{{slug}}.html">
+  <meta property="og:image" content="https://mohammad-alsharawi-portfolio.vercel.app/assets/images/mohammad-alsharawi-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "{{ARTICLE TITLE}}",
+    "description": "{{DESCRIPTION}}",
+    "datePublished": "{{YYYY-MM-DD}}",
+    "dateModified": "{{YYYY-MM-DD}}",
+    "inLanguage": "en",
+    "mainEntityOfPage": "https://mohammad-alsharawi-portfolio.vercel.app/articles/{{slug}}.html",
+    "image": "https://mohammad-alsharawi-portfolio.vercel.app/assets/images/mohammad-alsharawi-og.jpg",
+    "author": { "@type": "Person", "name": "Mohammad Alsharawi", "url": "https://mohammad-alsharawi-portfolio.vercel.app/" }
+  }
+  </script>
+</head>
+<body>
+  <main class="wrap" style="padding-block:8rem 4rem;max-width:760px">
+    <p class="eyebrow">{{TOPIC}} · {{DATE}}</p>
+    <h1 class="display display--md">{{ARTICLE TITLE}}</h1>
+    <p class="lede muted">{{TWO-SENTENCE SUMMARY}}</p>
+    <h2>{{SECTION}}</h2>
+    <p>{{CONTENT — original, from real experience; link to <a href="../projects.html">projects</a> and <a href="../skills.html">skills</a> where relevant}}</p>
+  </main>
+</body>
+</html>

@@ -396,7 +396,7 @@
     if (url.pathname === window.location.pathname) return;       // same page: let hashes behave natively
     e.preventDefault();
     if (menu && menu.classList.contains('is-open')) setMenu(false);
-    const labelEl = a.querySelector('[data-lang]') || a;
+    const labelEl = a.querySelector('.menu__link > span, .chapter__t, .next__t') || a;
     leaveTo(url.href, (labelEl.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40));
   });
 
@@ -414,7 +414,7 @@
     const lift = () => {
       if (!curtain || reduce) { finish(); startReveals(); return; }
       curtain.classList.add('is-out');
-      setTimeout(startReveals, 420);
+      setTimeout(startReveals, 260);
       curtain.addEventListener('animationend', finish, { once: true });
       setTimeout(finish, 1500);
     };
@@ -425,7 +425,7 @@
 
     if (!reduce && curtain && isHome && !seen) {
       try { sessionStorage.setItem('pf-intro', '1'); } catch (_) { /* ignore */ }
-      const dur = 1500;
+      const dur = 1100;
       const t0 = performance.now();
       const step = now => {
         const t = clamp((now - t0) / dur);
@@ -439,9 +439,9 @@
       if (curtainCount) curtainCount.textContent = '';
       const wait = Promise.race([
         document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(),
-        new Promise(r => setTimeout(r, 700))
+        new Promise(r => setTimeout(r, 450))
       ]);
-      wait.then(() => setTimeout(lift, reduce ? 0 : 160));
+      wait.then(() => setTimeout(lift, reduce ? 0 : 60));
     }
   }
 
