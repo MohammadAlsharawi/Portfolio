@@ -1,743 +1,415 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-lang="nav-certifications">Certifications | Mohammad Alsharawi</title>
-
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-  <style>
-    /* =========================================================
-       CERTIFICATIONS PAGE ONLY
-       أسماء خاصة لمنع أي تضارب مع style.css
-    ========================================================= */
-
-    .cert-page-shell-x {
-      width: 100%;
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0 2rem;
-    }
-
-    .cert-hero-x {
-      min-height: 42vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding-top: calc(var(--navbar-height) + 3rem);
-      padding-bottom: 4rem;
-    }
-
-    .cert-hero-box-x {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .cert-hero-box-x h1 {
-      font-size: clamp(2.8rem, 5vw, 4.8rem);
-      font-weight: 900;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-      background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 65%, #9be7ff 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .cert-hero-box-x p {
-      font-size: 1.15rem;
-      color: var(--text-secondary);
-      line-height: 1.9;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .cert-section-x {
-      padding: 1rem 0 6rem;
-    }
-
-    .cert-timeline-wrap-x {
-      position: relative;
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 1rem 0 2rem;
-    }
-
-    .cert-timeline-wrap-x::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 4px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #3ddcff 0%, #00d4ff 50%, #63b3ff 100%);
-      box-shadow: 0 0 24px rgba(0, 212, 255, 0.45);
-      z-index: 1;
-    }
-
-    .cert-item-x {
-      position: relative;
-      width: 100%;
-      display: flex;
-      margin-bottom: 3.5rem;
-      z-index: 2;
-    }
-
-    .cert-item-x.left-x {
-      justify-content: flex-start;
-      padding-right: calc(50% + 2.7rem);
-    }
-
-    .cert-item-x.right-x {
-      justify-content: flex-end;
-      padding-left: calc(50% + 2.7rem);
-    }
-
-    .cert-item-x::before {
-      content: "";
-      position: absolute;
-      top: 32px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #7cecff;
-      border: 4px solid #0a0a0a;
-      box-shadow:
-        0 0 0 8px rgba(0, 212, 255, 0.12),
-        0 0 20px rgba(0, 212, 255, 0.6);
-      z-index: 3;
-    }
-
-    .cert-card-x {
-      width: 100%;
-      max-width: 520px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 24px;
-      overflow: hidden;
-      position: relative;
-      cursor: pointer;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
-      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-    }
-
-    .cert-card-x:hover {
-      transform: translateY(-8px);
-      border-color: rgba(0, 212, 255, 0.45);
-      box-shadow:
-        0 28px 70px rgba(0, 0, 0, 0.45),
-        0 0 24px rgba(0, 212, 255, 0.18);
-    }
-
-    .cert-badge-x {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      z-index: 4;
-      padding: 0.5rem 0.9rem;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #67e8f9, #38bdf8);
-      color: #04111d;
-      font-size: 0.78rem;
-      font-weight: 900;
-      letter-spacing: 0.3px;
-      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.35);
-    }
-
-    .cert-image-box-x {
-      width: 100%;
-      height: 360px;
-      background: #eef7ff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.9rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-    }
-
-    .cert-image-x {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      border-radius: 16px;
-      background: #ffffff;
-    }
-
-    .cert-content-x {
-      padding: 1.4rem 1.4rem 1.5rem;
-    }
-
-    .cert-title-x {
-      font-size: 1.18rem;
-      font-weight: 800;
-      line-height: 1.75;
-      color: #ffffff;
-      margin-bottom: 1rem;
-    }
-
-    .cert-date-x {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.65rem 1rem;
-      border-radius: 999px;
-      background: rgba(0, 212, 255, 0.12);
-      border: 1px solid rgba(0, 212, 255, 0.24);
-      color: #96edff;
-      font-size: 0.95rem;
-      font-weight: 800;
-      margin-bottom: 1rem;
-    }
-
-    .cert-desc-x {
-      color: #d7e4ef;
-      font-size: 0.98rem;
-      line-height: 1.9;
-    }
-
-    .cert-view-x {
-      margin-top: 1rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .cert-modal-x {
-      position: fixed;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      background: rgba(2, 6, 12, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      z-index: 9999;
-    }
-
-    .cert-modal-x.active {
-      display: flex;
-    }
-
-    .cert-modal-box-x {
-      width: min(1700px, 120vw);
-      max-height: 96vh;
-      overflow-y: auto;
-      background: #101827;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 28px;
-      box-shadow: 0 30px 90px rgba(0,0,0,0.5);
-      position: relative;
-      padding: 1rem;
-    }
-
-    .cert-modal-close-x {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 52px;
-      height: 52px;
-      border: none;
-      border-radius: 16px;
-      background: rgba(255,255,255,0.10);
-      color: #ffffff;
-      font-size: 1.2rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      z-index: 5;
-    }
-
-    .cert-modal-close-x:hover {
-      background: #67e8f9;
-      color: #04111d;
-      transform: rotate(90deg) scale(1.04);
-    }
-
-    .cert-modal-grid-x {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 1.5rem;
-      align-items: start;
-      margin-top: 1.2rem;
-    }
-
-    .cert-modal-image-wrap-x {
-      width: 100%;
-      min-height: 420px;
-      background: #eef7ff;
-      border-radius: 22px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-
-    .cert-modal-image-x {
-      width: 100%;
-      max-height: 90vh;
-      object-fit: contain;
-      display: block;
-      background: #ffffff;
-      border-radius: 18px;
-    }
-
-    .cert-modal-info-x {
-      padding: 0.6rem 0.4rem 0.4rem 0;
-    }
-
-    .cert-modal-info-x h2 {
-      font-size: 1.8rem;
-      line-height: 1.5;
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 1rem;
-    }
-
-    .cert-modal-date-x {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.75rem 1rem;
-      border-radius: 999px;
-      background: rgba(0, 212, 255, 0.12);
-      border: 1px solid rgba(0, 212, 255, 0.24);
-      color: #96edff;
-      font-weight: 800;
-      margin-bottom: 1rem;
-    }
-
-    .cert-modal-info-x p {
-      color: #d9e6f2;
-      font-size: 1rem;
-      line-height: 1.95;
-      margin-bottom: 1rem;
-    }
-
-    .cert-modal-note-x {
-      padding: 1rem 1.1rem;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
-      color: #cfe3f3;
-      line-height: 1.8;
-    }
-
-    @media (max-width: 992px) {
-      .cert-modal-grid-x {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .cert-page-shell-x {
-        padding: 0 1rem;
-      }
-
-      .cert-timeline-wrap-x::before {
-        left: 24px;
-        transform: none;
-      }
-
-      .cert-item-x.left-x,
-      .cert-item-x.right-x {
-        justify-content: flex-start;
-        padding-left: 4rem;
-        padding-right: 0;
-      }
-
-      .cert-item-x::before {
-        left: 24px;
-        transform: translateX(-50%);
-      }
-
-      .cert-card-x {
-        max-width: 100%;
-      }
-
-      .cert-image-box-x {
-        height: 300px;
-      }
-
-      .cert-modal-box-x {
-        padding: 0.8rem;
-      }
-
-      .cert-modal-info-x h2 {
-        font-size: 1.35rem;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certifications — Mohammad Alsharawi</title>
+  <meta name="description" content="22 certifications by Mohammad Alsharawi across artificial intelligence, machine learning, deep learning, cybersecurity, CompTIA A+, software engineering and web development.">
+  <meta name="author" content="Mohammad Ahmad Alsharawi">
+  <meta name="theme-color" content="#07090c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mohammad Ahmad Alsharawi">
+  <meta property="og:title" content="Certifications — Mohammad Alsharawi">
+  <meta property="og:description" content="22 certifications by Mohammad Alsharawi across artificial intelligence, machine learning, deep learning, cybersecurity, CompTIA A+, software engineering and web development.">
+  <meta property="og:image" content="assets/images/profile.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-style='italic' text-anchor='middle' fill='%234be3ff'%3EMA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <script>(function(d){var r=d.documentElement;r.classList.add('js');var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;r.classList.add(m?'no-motion':'is-entering');try{if(localStorage.getItem('lang')==='ar'){r.lang='ar';r.dir='rtl';}}catch(e){}setTimeout(function(){if(!window.__pfReady){r.classList.remove('is-entering','js');}},5000);})(document);</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="index.html" class="logo" aria-label="Home">
-          <img src="assets/images/profile.jpg"
-              alt="Mohammad Alsharawi"
-              class="navbar-profile-img">
-
-          <span>Mohammad Alsharawi</span>
-      </a>
-
-      <ul class="navbar-nav">
-        <li><a href="index.html" class="nav-link" data-lang="nav-home" aria-label="Home"></a></li>
-        <li><a href="about.html" class="nav-link" data-lang="nav-about" aria-label="About"></a></li>
-        <li><a href="skills.html" class="nav-link" data-lang="nav-skills" aria-label="Skills"></a></li>
-        <li><a href="projects.html" class="nav-link" data-lang="nav-projects" aria-label="Projects"></a></li>
-        <li><a href="experience.html" class="nav-link" data-lang="nav-experience" aria-label="Experience"></a></li>
-        <li><a href="education.html" class="nav-link" data-lang="nav-education" aria-label="Education"></a></li>
-        <li><a href="certifications.html" class="nav-link active" data-lang="nav-certifications" aria-label="Certifications"></a></li>
-        <li><a href="services.html" class="nav-link" data-lang="nav-services" aria-label="Services"></a></li>
-        <li><a href="volunteers.html" class="nav-link" data-lang="nav-Volunteering">Volunteering</a></li>
-        <li><a href="contact.html" class="nav-link" data-lang="nav-contact" aria-label="Contact"></a></li>
-      </ul>
-      <button class="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Hero -->
-  <section class="cert-hero-x">
-    <div class="cert-page-shell-x">
-      <div class="cert-hero-box-x">
-        <h1 data-lang="certifications">Certifications</h1>
-        <p data-lang="certs-hero-desc">Professional certifications validating my technical expertise.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Timeline Section -->
-  <section class="cert-section-x" id="certifications">
-    <div class="cert-page-shell-x">
-      <div class="cert-timeline-wrap-x" id="certTimelineX"></div>
-    </div>
-  </section>
-
-  <!-- Modal -->
-  <div class="cert-modal-x" id="certModalX" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="cert-modal-box-x">
-      <button class="cert-modal-close-x" id="certModalCloseX" aria-label="Close">
-        <i class="fas fa-times"></i>
-      </button>
-      <div id="certModalBodyX"></div>
+  <a class="skip-link" href="#main" data-lang="skip">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain__label">
+      <span class="curtain__count">000</span>
+      <span class="curtain__title" data-lang="brand-name">Mohammad Ahmad Alsharawi</span>
+      <span class="curtain__bar"><i></i></span>
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-text">
-        <p data-lang="copyright">&copy; 2024 Mohammad Ahmad Alsharawi. All rights reserved.</p>
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="index.html" aria-label="Mohammad Ahmad Alsharawi — Home">
+        <img class="brand__img" src="assets/images/profile.jpg" width="42" height="42" alt="">
+        <span class="brand__name" data-lang="brand-short">Mohammad Alsharawi</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="about.html" data-lang="nav-about">About</a>
+        <a class="nav__link" href="experience.html" data-lang="nav-experience">Experience</a>
+        <a class="nav__link" href="projects.html" data-lang="nav-projects">Projects</a>
+        <a class="nav__link" href="contact.html" data-lang="nav-contact">Contact</a>
+      </nav>
+      <div class="nav__tools">
+        <button class="chip-btn lang-btn language-switcher" type="button" aria-label="Switch to Arabic">AR</button>
+        <button class="chip-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+          <span data-lang="menu">Menu</span>
+        </button>
       </div>
-      <div class="footer-icons">
-        <a href="mailto:eng.mohammadalsharawi@gmail.com" class="footer-icon" aria-label="Email Mohammad Alsharawi" title="Send Email" rel="noopener">
-          <i class="fas fa-envelope" aria-hidden="true"></i>
-        </a>
-        <a href="https://wa.me/963939795817" class="footer-icon" aria-label="WhatsApp Mohammad Alsharawi" title="WhatsApp Chat" target="_blank" rel="noopener">
-          <i class="fab fa-whatsapp" aria-hidden="true"></i>
-        </a>
-        <a href="https://github.com/MohammadAlsharawi" class="footer-icon" aria-label="GitHub Mohammad Alsharawi" title="GitHub Profile" target="_blank" rel="noopener">
-          <i class="fab fa-github" aria-hidden="true"></i>
-        </a>
-        <a href="https://gitlab.com/MohammedAlsharawi" class="footer-icon" aria-label="GitLab Mohammad Alsharawi" title="GitLab Profile" target="_blank" rel="noopener">
-          <i class="fab fa-gitlab" aria-hidden="true"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/mohammad-alsharawi?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" class="footer-icon" aria-label="LinkedIn Mohammad Alsharawi" title="LinkedIn Profile" target="_blank" rel="noopener">
-          <i class="fab fa-linkedin" aria-hidden="true"></i>
-        </a>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu" aria-label="Site index">
+    <div class="menu__grid">
+      <div class="menu__list">
+        <a class="menu__link" style="--i:0" href="index.html"><small>01</small><span data-lang="nav-home">Home</span></a>
+        <a class="menu__link" style="--i:1" href="about.html"><small>02</small><span data-lang="nav-about">About</span></a>
+        <a class="menu__link" style="--i:2" href="experience.html"><small>03</small><span data-lang="nav-experience">Experience</span></a>
+        <a class="menu__link" style="--i:3" href="education.html"><small>04</small><span data-lang="nav-education">Education</span></a>
+        <a class="menu__link" style="--i:4" href="certifications.html" aria-current="page"><small>05</small><span data-lang="nav-certifications">Certifications</span></a>
+        <a class="menu__link" style="--i:5" href="skills.html"><small>06</small><span data-lang="nav-skills">Skills</span></a>
+        <a class="menu__link" style="--i:6" href="projects.html"><small>07</small><span data-lang="nav-projects">Projects</span></a>
+        <a class="menu__link" style="--i:7" href="services.html"><small>08</small><span data-lang="nav-services">Services</span></a>
+        <a class="menu__link" style="--i:8" href="volunteers.html"><small>09</small><span data-lang="nav-Volunteering">Volunteering</span></a>
+        <a class="menu__link" style="--i:9" href="contact.html"><small>10</small><span data-lang="nav-contact">Contact</span></a>
+      </div>
+    </div>
+    <div class="menu__foot">
+      <span class="mono" data-lang="menu-foot">AI Engineer &amp; Backend Developer</span>
+      <div class="socials">
+        <a class="social" href="mailto:eng.mohammadalsharawi@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        <a class="social" href="https://wa.me/963939795817" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+        <a class="social" href="https://github.com/MohammadAlsharawi" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+        <a class="social" href="https://gitlab.com/MohammedAlsharawi" target="_blank" rel="noopener" aria-label="GitLab"><i class="fab fa-gitlab" aria-hidden="true"></i></a>
+        <a class="social" href="https://www.linkedin.com/in/mohammad-alsharawi?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1">
+
+    <section class="hero hero--page" data-camera>
+      <div class="hero__bg" aria-hidden="true"><div class="hero__grid-lines"></div></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="wrap hero__body">
+        <span class="eyebrow" data-r>05 — <span data-lang="nav-certifications">Certifications</span></span>
+        <h1 class="display display--xl hero__name" data-split data-lang="certs-title">Proof of <em>practice</em></h1>
+        <p class="hero__sub" data-r data-d="350" data-lang="certs-hero-desc">Professional certifications validating my technical expertise.</p>
+      </div>
+      <div class="wrap hero__meta">
+        <span class="scroll-cue mono"><i></i><span data-lang="scroll">Scroll</span></span>
+        <span class="mono hide-sm" data-lang="brand-name">Mohammad Ahmad Alsharawi</span>
+      </div>
+    </section>
+    <div class="tl-hud" aria-hidden="true"><span class="tl-hud__n">01</span><span class="tl-hud__bar"><i></i></span><span class="tl-hud__t"></span></div>
+
+    <section class="section--tight">
+      <div class="wrap"><p class="lede" data-r><span data-count="22">22</span> <span data-lang="certs-count">certificates, newest first — select any to view it in full.</span></p></div>
+    </section>
+
+    <section class="section section--tl" aria-labelledby="tl-h">
+      <h2 class="sr-only" id="tl-h" data-lang="milestones">Milestones</h2>
+      <div class="wrap">
+        <div class="tl" data-timeline>
+          <div class="tl__rail" aria-hidden="true"></div>
+          <ol class="tl__list">
+        <li class="tl__chapter" aria-hidden="true"><span>2026</span></li>
+        <li class="tl__item" data-side="right" data-label="AI training">
+          <div class="tl__meta"><span class="tl__big">08<em>.</em>08</span><span class="tl__small">2026</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/22.jpg" data-w="1262" data-h="891" data-title="AI training" data-date="08-08-2026" data-desc="Certification focused on artificial intelligence (ML , DL , LLM) foundations, concepts, and practical understanding." aria-label="View certificate: AI training"><img src="assets/images/certificates/22.jpg" width="1262" height="891" alt="Certificate: AI training" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 08-08-2026</span></div>
+            <h3 class="tl__title">AI training</h3>
+            <p class="tl__text">Certification focused on artificial intelligence (ML , DL , LLM) foundations, concepts, and practical understanding.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="left" data-label="AI &amp; Cybersecurity certificate">
+          <div class="tl__meta"><span class="tl__big">28<em>.</em>02</span><span class="tl__small">2026</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/20.jpg" data-w="1057" data-h="814" data-title="AI &amp; Cybersecurity certificate" data-date="28-02-2026" data-desc="Certification focused on artificial intelligence and cybersecurity foundations, concepts, and practical understanding." aria-label="View certificate: AI &amp; Cybersecurity certificate"><img src="assets/images/certificates/20.jpg" width="1057" height="814" alt="Certificate: AI &amp; Cybersecurity certificate" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 28-02-2026</span></div>
+            <h3 class="tl__title">AI &amp; Cybersecurity certificate</h3>
+            <p class="tl__text">Certification focused on artificial intelligence and cybersecurity foundations, concepts, and practical understanding.</p>
+
+          </article>
+        </li>
+        <li class="tl__chapter" aria-hidden="true"><span>2025</span></li>
+        <li class="tl__item" data-side="right" data-label="Deep Learning certificate">
+          <div class="tl__meta"><span class="tl__big">14<em>.</em>09</span><span class="tl__small">2025</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/11.jpg" data-w="1057" data-h="816" data-title="Deep Learning certificate" data-date="14-09-2025" data-desc="Certification validating deep learning knowledge, neural network fundamentals, and practical model development." aria-label="View certificate: Deep Learning certificate"><img src="assets/images/certificates/11.jpg" width="1057" height="816" alt="Certificate: Deep Learning certificate" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 14-09-2025</span></div>
+            <h3 class="tl__title">Deep Learning certificate</h3>
+            <p class="tl__text">Certification validating deep learning knowledge, neural network fundamentals, and practical model development.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="left" data-label="Machine Learning with python certificate">
+          <div class="tl__meta"><span class="tl__big">12<em>.</em>09</span><span class="tl__small">2025</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/9.jpg" data-w="1055" data-h="813" data-title="Machine Learning with python certificate" data-date="12-09-2025" data-desc="Professional training certificate covering machine learning concepts and implementation using Python." aria-label="View certificate: Machine Learning with python certificate"><img src="assets/images/certificates/9.jpg" width="1055" height="813" alt="Certificate: Machine Learning with python certificate" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 12-09-2025</span></div>
+            <h3 class="tl__title">Machine Learning with python certificate</h3>
+            <p class="tl__text">Professional training certificate covering machine learning concepts and implementation using Python.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="right" data-label="Letter of Recommendation (Back-End development with laravel)">
+          <div class="tl__meta"><span class="tl__big">14<em>.</em>08</span><span class="tl__small">2025</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/13.jpg" data-w="653" data-h="927" data-title="Letter of Recommendation (Back-End development with laravel)" data-date="14-08-2025" data-desc="Recommendation letter highlighting backend development capabilities using Laravel and production-oriented implementation." aria-label="View certificate: Letter of Recommendation (Back-End development with laravel)"><img src="assets/images/certificates/13.jpg" width="653" height="927" alt="Certificate: Letter of Recommendation (Back-End development with laravel)" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 14-08-2025</span></div>
+            <h3 class="tl__title">Letter of Recommendation (Back-End development with laravel)</h3>
+            <p class="tl__text">Recommendation letter highlighting backend development capabilities using Laravel and production-oriented implementation.</p>
+
+          </article>
+        </li>
+        <li class="tl__chapter" aria-hidden="true"><span>2024</span></li>
+        <li class="tl__item" data-side="left" data-label="CompTIA A+ certificate">
+          <div class="tl__meta"><span class="tl__big">30<em>.</em>09</span><span class="tl__small">2024</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/5.jpg" data-w="1057" data-h="814" data-title="CompTIA A+ certificate" data-date="30-09-2024" data-desc="Certification related to core IT support, troubleshooting, systems, and foundational computing knowledge." aria-label="View certificate: CompTIA A+ certificate"><img src="assets/images/certificates/5.jpg" width="1057" height="814" alt="Certificate: CompTIA A+ certificate" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 30-09-2024</span></div>
+            <h3 class="tl__title">CompTIA A+ certificate</h3>
+            <p class="tl__text">Certification related to core IT support, troubleshooting, systems, and foundational computing knowledge.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="right" data-label="From Damascus to global system">
+          <div class="tl__meta"><span class="tl__big">2024</span><span class="tl__small"><span data-lang="year-only">Year</span></span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/21.jpg" data-w="1280" data-h="905" data-title="From Damascus to global system" data-date="2024" data-desc="Professional recognition highlighting growth journey, international perspective, and technical ambition." aria-label="View certificate: From Damascus to global system"><img src="assets/images/certificates/21.jpg" width="1280" height="905" alt="Certificate: From Damascus to global system" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2024</span></div>
+            <h3 class="tl__title">From Damascus to global system</h3>
+            <p class="tl__text">Professional recognition highlighting growth journey, international perspective, and technical ambition.</p>
+
+          </article>
+        </li>
+        <li class="tl__chapter" aria-hidden="true"><span>2022</span></li>
+        <li class="tl__item" data-side="left" data-label="Basics of Digital Marketing">
+          <div class="tl__meta"><span class="tl__big">27<em>.</em>12</span><span class="tl__small">2022</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/7.jpg" data-w="1062" data-h="750" data-title="Basics of Digital Marketing" data-date="27-12-2022" data-desc="Certification covering digital marketing essentials, online visibility, and digital strategy basics." aria-label="View certificate: Basics of Digital Marketing"><img src="assets/images/certificates/7.jpg" width="1062" height="750" alt="Certificate: Basics of Digital Marketing" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 27-12-2022</span></div>
+            <h3 class="tl__title">Basics of Digital Marketing</h3>
+            <p class="tl__text">Certification covering digital marketing essentials, online visibility, and digital strategy basics.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="right" data-label="Introduction to Cybersecurity certificate">
+          <div class="tl__meta"><span class="tl__big">17<em>.</em>05</span><span class="tl__small">2022</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/2.jpg" data-w="1122" data-h="793" data-title="Introduction to Cybersecurity certificate" data-date="17-05-2022" data-desc="Foundational cybersecurity certificate introducing digital protection principles, threats, and secure practices." aria-label="View certificate: Introduction to Cybersecurity certificate"><img src="assets/images/certificates/2.jpg" width="1122" height="793" alt="Certificate: Introduction to Cybersecurity certificate" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 17-05-2022</span></div>
+            <h3 class="tl__title">Introduction to Cybersecurity certificate</h3>
+            <p class="tl__text">Foundational cybersecurity certificate introducing digital protection principles, threats, and secure practices.</p>
+
+          </article>
+        </li>
+        <li class="tl__chapter" aria-hidden="true"><span>2021</span></li>
+        <li class="tl__item" data-side="left" data-label="UAE Summer Camp">
+          <div class="tl__meta"><span class="tl__big">30<em>.</em>08</span><span class="tl__small">2021</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/6.jpg" data-w="1124" data-h="792" data-title="UAE Summer Camp" data-date="30-08-2021" data-desc="Participation certificate representing engagement in an educational and developmental summer camp program." aria-label="View certificate: UAE Summer Camp"><img src="assets/images/certificates/6.jpg" width="1124" height="792" alt="Certificate: UAE Summer Camp" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 30-08-2021</span></div>
+            <h3 class="tl__title">UAE Summer Camp</h3>
+            <p class="tl__text">Participation certificate representing engagement in an educational and developmental summer camp program.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="right" data-label="Software Engineering certificate">
+          <div class="tl__meta"><span class="tl__big">13<em>.</em>07</span><span class="tl__small">2021</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/4.jpg" data-w="1119" data-h="791" data-title="Software Engineering certificate" data-date="13-07-2021" data-desc="Certification in software engineering principles, development practices, and structured technical thinking." aria-label="View certificate: Software Engineering certificate"><img src="assets/images/certificates/4.jpg" width="1119" height="791" alt="Certificate: Software Engineering certificate" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 13-07-2021</span></div>
+            <h3 class="tl__title">Software Engineering certificate</h3>
+            <p class="tl__text">Certification in software engineering principles, development practices, and structured technical thinking.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="left" data-label="International Computer Driving License (ICDL)">
+          <div class="tl__meta"><span class="tl__big">14<em>.</em>06</span><span class="tl__small">2021</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/18.jpg" data-w="1063" data-h="752" data-title="International Computer Driving License (ICDL)" data-date="14-06-2021" data-desc="ICDL certificate validating essential computer usage skills and common office productivity tools." aria-label="View certificate: International Computer Driving License (ICDL)"><img src="assets/images/certificates/18.jpg" width="1063" height="752" alt="Certificate: International Computer Driving License (ICDL)" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 14-06-2021</span></div>
+            <h3 class="tl__title">International Computer Driving License (ICDL)</h3>
+            <p class="tl__text">ICDL certificate validating essential computer usage skills and common office productivity tools.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="right" data-label="Basics of Computer certificate">
+          <div class="tl__meta"><span class="tl__big">12<em>.</em>06</span><span class="tl__small">2021</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/17.jpg" data-w="1124" data-h="795" data-title="Basics of Computer certificate" data-date="12-06-2021" data-desc="Foundational certificate focused on basic computer operations, usage, and digital literacy." aria-label="View certificate: Basics of Computer certificate"><img src="assets/images/certificates/17.jpg" width="1124" height="795" alt="Certificate: Basics of Computer certificate" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 12-06-2021</span></div>
+            <h3 class="tl__title">Basics of Computer certificate</h3>
+            <p class="tl__text">Foundational certificate focused on basic computer operations, usage, and digital literacy.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="left" data-label="Introduction to programming language (python)">
+          <div class="tl__meta"><span class="tl__big">03<em>.</em>04</span><span class="tl__small">2021</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/19.jpg" data-w="1122" data-h="795" data-title="Introduction to programming language (python)" data-date="03-04-2021" data-desc="Introductory certificate covering Python programming basics, logic, and implementation concepts." aria-label="View certificate: Introduction to programming language (python)"><img src="assets/images/certificates/19.jpg" width="1122" height="795" alt="Certificate: Introduction to programming language (python)" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 03-04-2021</span></div>
+            <h3 class="tl__title">Introduction to programming language (python)</h3>
+            <p class="tl__text">Introductory certificate covering Python programming basics, logic, and implementation concepts.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="right" data-label="Introduction to programming language (python)">
+          <div class="tl__meta"><span class="tl__big">03<em>.</em>04</span><span class="tl__small">2021</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/3.jpg" data-w="1120" data-h="791" data-title="Introduction to programming language (python)" data-date="03-04-2021" data-desc="Introductory programming certificate focused on Python syntax, problem solving, and coding fundamentals." aria-label="View certificate: Introduction to programming language (python)"><img src="assets/images/certificates/3.jpg" width="1120" height="791" alt="Certificate: Introduction to programming language (python)" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 03-04-2021</span></div>
+            <h3 class="tl__title">Introduction to programming language (python)</h3>
+            <p class="tl__text">Introductory programming certificate focused on Python syntax, problem solving, and coding fundamentals.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="left" data-label="Web Development (HTML5, CSS , JS) certificate">
+          <div class="tl__meta"><span class="tl__big">26<em>.</em>03</span><span class="tl__small">2021</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/1.jpg" data-w="1123" data-h="793" data-title="Web Development (HTML5, CSS , JS) certificate" data-date="26-03-2021" data-desc="Web development certificate covering HTML5, CSS, and JavaScript for front-end development." aria-label="View certificate: Web Development (HTML5, CSS , JS) certificate"><img src="assets/images/certificates/1.jpg" width="1123" height="793" alt="Certificate: Web Development (HTML5, CSS , JS) certificate" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 26-03-2021</span></div>
+            <h3 class="tl__title">Web Development (HTML5, CSS , JS) certificate</h3>
+            <p class="tl__text">Web development certificate covering HTML5, CSS, and JavaScript for front-end development.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="right" data-label="Introduction to AI certificate">
+          <div class="tl__meta"><span class="tl__big">20<em>.</em>03</span><span class="tl__small">2021</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/15.jpg" data-w="1122" data-h="792" data-title="Introduction to AI certificate" data-date="20-03-2021" data-desc="Introductory artificial intelligence certificate covering core concepts, applications, and technology foundations." aria-label="View certificate: Introduction to AI certificate"><img src="assets/images/certificates/15.jpg" width="1122" height="792" alt="Certificate: Introduction to AI certificate" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 20-03-2021</span></div>
+            <h3 class="tl__title">Introduction to AI certificate</h3>
+            <p class="tl__text">Introductory artificial intelligence certificate covering core concepts, applications, and technology foundations.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="left" data-label="Basics of Internet and Communication certificate">
+          <div class="tl__meta"><span class="tl__big">14<em>.</em>03</span><span class="tl__small">2021</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/16.jpg" data-w="1123" data-h="793" data-title="Basics of Internet and Communication certificate" data-date="14-03-2021" data-desc="Certificate focused on internet usage basics and digital communication concepts." aria-label="View certificate: Basics of Internet and Communication certificate"><img src="assets/images/certificates/16.jpg" width="1123" height="793" alt="Certificate: Basics of Internet and Communication certificate" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 14-03-2021</span></div>
+            <h3 class="tl__title">Basics of Internet and Communication certificate</h3>
+            <p class="tl__text">Certificate focused on internet usage basics and digital communication concepts.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="right" data-label="Microsoft Excel certificate">
+          <div class="tl__meta"><span class="tl__big">13<em>.</em>03</span><span class="tl__small">2021</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/14.jpg" data-w="1123" data-h="794" data-title="Microsoft Excel certificate" data-date="13-03-2021" data-desc="Certification demonstrating Microsoft Excel usage, worksheets, formulas, and office productivity basics." aria-label="View certificate: Microsoft Excel certificate"><img src="assets/images/certificates/14.jpg" width="1123" height="794" alt="Certificate: Microsoft Excel certificate" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 13-03-2021</span></div>
+            <h3 class="tl__title">Microsoft Excel certificate</h3>
+            <p class="tl__text">Certification demonstrating Microsoft Excel usage, worksheets, formulas, and office productivity basics.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="left" data-label="Microsoft Word certificate">
+          <div class="tl__meta"><span class="tl__big">12<em>.</em>03</span><span class="tl__small">2021</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/12.jpg" data-w="1124" data-h="794" data-title="Microsoft Word certificate" data-date="12-03-2021" data-desc="Certification demonstrating Microsoft Word proficiency and document creation fundamentals." aria-label="View certificate: Microsoft Word certificate"><img src="assets/images/certificates/12.jpg" width="1124" height="794" alt="Certificate: Microsoft Word certificate" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 12-03-2021</span></div>
+            <h3 class="tl__title">Microsoft Word certificate</h3>
+            <p class="tl__text">Certification demonstrating Microsoft Word proficiency and document creation fundamentals.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="right" data-label="Full Stack development track certificate">
+          <div class="tl__meta"><span class="tl__big">10<em>.</em>02</span><span class="tl__small">2021</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/8.jpg" data-w="1053" data-h="812" data-title="Full Stack development track certificate" data-date="10-02-2021" data-desc="Full-stack development track certificate covering general development workflow and technical foundations." aria-label="View certificate: Full Stack development track certificate"><img src="assets/images/certificates/8.jpg" width="1053" height="812" alt="Certificate: Full Stack development track certificate" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 10-02-2021</span></div>
+            <h3 class="tl__title">Full Stack development track certificate</h3>
+            <p class="tl__text">Full-stack development track certificate covering general development workflow and technical foundations.</p>
+
+          </article>
+        </li>
+        <li class="tl__item" data-side="left" data-label="Full Stack development track certificate">
+          <div class="tl__meta"><span class="tl__big">10<em>.</em>02</span><span class="tl__small">2021</span></div>
+          <span class="tl__node" aria-hidden="true"><i></i></span>
+          <article class="tl__card">
+            <button class="tl__media" type="button" data-lightbox data-cursor="View" data-full="assets/images/certificates/10.jpg" data-w="1055" data-h="811" data-title="Full Stack development track certificate" data-date="10-02-2021" data-desc="Full-stack development certificate representing training across multiple development layers and concepts." aria-label="View certificate: Full Stack development track certificate"><img src="assets/images/certificates/10.jpg" width="1055" height="811" alt="Certificate: Full Stack development track certificate" loading="lazy" decoding="async"></button>
+            <div class="tl__kicker"><span class="pill" data-lang="cert-label">Certificate</span><span><i class="fas fa-calendar-alt" aria-hidden="true"></i> 10-02-2021</span></div>
+            <h3 class="tl__title">Full Stack development track certificate</h3>
+            <p class="tl__text">Full-stack development certificate representing training across multiple development layers and concepts.</p>
+
+          </article>
+        </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Certificate viewer">
+      <button class="lightbox__close" type="button" aria-label="Close" onclick="this.closest('dialog').close()"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+      <div class="lightbox__grid">
+        <div class="lightbox__img"><img src="" alt="" width="1100" height="800"></div>
+        <div class="lightbox__info">
+          <span class="eyebrow lightbox__count">01 / 22</span>
+          <h2 class="lightbox__title"></h2>
+          <p class="mono muted lightbox__date"></p>
+          <p class="muted lightbox__desc"></p>
+          <div class="lightbox__ctl">
+            <button class="chip-btn" type="button" data-lb-prev aria-label="Previous certificate"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+            <button class="chip-btn" type="button" data-lb-next aria-label="Next certificate"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <a class="next" href="skills.html" data-cursor="Go">
+      <div class="wrap">
+        <span class="eyebrow" data-lang="next-chapter">Next chapter</span>
+        <div class="next__row">
+          <h2 class="display display--md next__t" data-lang="nav-skills">Skills</h2>
+          <span class="next__a" aria-hidden="true">→</span>
+        </div>
+      </div>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__mark" aria-hidden="true" data-lang="footer-mark">Alsharawi</div>
+      <div class="footer__row">
+        <p>&copy; <span data-year>2026</span> <span data-lang="footer-name">Mohammad Ahmad Alsharawi</span>. <span data-lang="rights">All rights reserved.</span></p>
+        <div class="socials">
+        <a class="social" href="mailto:eng.mohammadalsharawi@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        <a class="social" href="https://wa.me/963939795817" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+        <a class="social" href="https://github.com/MohammadAlsharawi" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+        <a class="social" href="https://gitlab.com/MohammedAlsharawi" target="_blank" rel="noopener" aria-label="GitLab"><i class="fab fa-gitlab" aria-hidden="true"></i></a>
+        <a class="social" href="https://www.linkedin.com/in/mohammad-alsharawi?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+      </div>
       </div>
     </div>
   </footer>
 
-  <script>
-    const certsDataX = [
-      {
-        title: "AI training",
-        date: "2026-08-08",
-        displayDate: "08-08-2026",
-        image: "assets/images/certificates/22.jpg",
-        desc: "Certification focused on artificial intelligence (ML , DL , LLM) foundations, concepts, and practical understanding."
-      },
-      {
-        title: "AI & Cybersecurity certificate",  
-        date: "2026-02-28",
-        displayDate: "28-02-2026",
-        image: "assets/images/certificates/20.jpg",
-        desc: "Certification focused on artificial intelligence and cybersecurity foundations, concepts, and practical understanding."
-      },
-      {
-        title: "Machine Learning with python certificate",
-        date: "2025-09-12",
-        displayDate: "12-09-2025",
-        image: "assets/images/certificates/9.jpg",
-        desc: "Professional training certificate covering machine learning concepts and implementation using Python."
-      },
-      {
-        title: "Deep Learning certificate",
-        date: "2025-09-14",
-        displayDate: "14-09-2025",
-        image: "assets/images/certificates/11.jpg",
-        desc: "Certification validating deep learning knowledge, neural network fundamentals, and practical model development."
-      },
-      {
-        title: "Letter of Recommendation (Back-End development with laravel)",
-        date: "2025-08-14",
-        displayDate: "14-08-2025",
-        image: "assets/images/certificates/13.jpg",
-        desc: "Recommendation letter highlighting backend development capabilities using Laravel and production-oriented implementation."
-      },
-      {
-        title: "CompTIA A+ certificate",
-        date: "2024-09-30",
-        displayDate: "30-09-2024",
-        image: "assets/images/certificates/5.jpg",
-        desc: "Certification related to core IT support, troubleshooting, systems, and foundational computing knowledge."
-      },
-      {
-        title: "From Damascus to global system",
-        date: "2024-01-01",
-        displayDate: "2024",
-        image: "assets/images/certificates/21.jpg",
-        desc: "Professional recognition highlighting growth journey, international perspective, and technical ambition."
-      },
-      {
-        title: "Basics of Digital Marketing",
-        date: "2022-12-27",
-        displayDate: "27-12-2022",
-        image: "assets/images/certificates/7.jpg",
-        desc: "Certification covering digital marketing essentials, online visibility, and digital strategy basics."
-      },
-      {
-        title: "Introduction to Cybersecurity certificate",
-        date: "2022-05-17",
-        displayDate: "17-05-2022",
-        image: "assets/images/certificates/2.jpg",
-        desc: "Foundational cybersecurity certificate introducing digital protection principles, threats, and secure practices."
-      },
-      {
-        title: "UAE Summer Camp",
-        date: "2021-08-30",
-        displayDate: "30-08-2021",
-        image: "assets/images/certificates/6.jpg",
-        desc: "Participation certificate representing engagement in an educational and developmental summer camp program."
-      },
-      {
-        title: "Software Engineering certificate",
-        date: "2021-07-13",
-        displayDate: "13-07-2021",
-        image: "assets/images/certificates/4.jpg",
-        desc: "Certification in software engineering principles, development practices, and structured technical thinking."
-      },
-      {
-        title: "International Computer Driving License (ICDL)",
-        date: "2021-06-14",
-        displayDate: "14-06-2021",
-        image: "assets/images/certificates/18.jpg",
-        desc: "ICDL certificate validating essential computer usage skills and common office productivity tools."
-      },
-      {
-        title: "Basics of Computer certificate",
-        date: "2021-06-12",
-        displayDate: "12-06-2021",
-        image: "assets/images/certificates/17.jpg",
-        desc: "Foundational certificate focused on basic computer operations, usage, and digital literacy."
-      },
-      {
-        title: "Introduction to programming language (python)",
-        date: "2021-04-03",
-        displayDate: "03-04-2021",
-        image: "assets/images/certificates/19.jpg",
-        desc: "Introductory certificate covering Python programming basics, logic, and implementation concepts."
-      },
-      {
-        title: "Introduction to programming language (python)",
-        date: "2021-04-03",
-        displayDate: "03-04-2021",
-        image: "assets/images/certificates/3.jpg",
-        desc: "Introductory programming certificate focused on Python syntax, problem solving, and coding fundamentals."
-      },
-      {
-        title: "Web Development (HTML5, CSS , JS) certificate",
-        date: "2021-03-26",
-        displayDate: "26-03-2021",
-        image: "assets/images/certificates/1.jpg",
-        desc: "Web development certificate covering HTML5, CSS, and JavaScript for front-end development."
-      },
-      {
-        title: "Introduction to AI certificate",
-        date: "2021-03-20",
-        displayDate: "20-03-2021",
-        image: "assets/images/certificates/15.jpg",
-        desc: "Introductory artificial intelligence certificate covering core concepts, applications, and technology foundations."
-      },
-      {
-        title: "Basics of Internet and Communication certificate",
-        date: "2021-03-14",
-        displayDate: "14-03-2021",
-        image: "assets/images/certificates/16.jpg",
-        desc: "Certificate focused on internet usage basics and digital communication concepts."
-      },
-      {
-        title: "Microsoft Excel certificate",
-        date: "2021-03-13",
-        displayDate: "13-03-2021",
-        image: "assets/images/certificates/14.jpg",
-        desc: "Certification demonstrating Microsoft Excel usage, worksheets, formulas, and office productivity basics."
-      },
-      {
-        title: "Microsoft Word certificate",
-        date: "2021-03-12",
-        displayDate: "12-03-2021",
-        image: "assets/images/certificates/12.jpg",
-        desc: "Certification demonstrating Microsoft Word proficiency and document creation fundamentals."
-      },
-      {
-        title: "Full Stack development track certificate",
-        date: "2021-02-10",
-        displayDate: "10-02-2021",
-        image: "assets/images/certificates/8.jpg",
-        desc: "Full-stack development track certificate covering general development workflow and technical foundations."
-      },
-      {
-        title: "Full Stack development track certificate",
-        date: "2021-02-10",
-        displayDate: "10-02-2021",
-        image: "assets/images/certificates/10.jpg",
-        desc: "Full-stack development certificate representing training across multiple development layers and concepts."
-      }
-    ];
+  <button class="to-top" type="button" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
 
-    const sortedCertsX = [...certsDataX].sort((a, b) => new Date(b.date) - new Date(a.date));
-
-    const certTimelineX = document.getElementById("certTimelineX");
-    const certModalX = document.getElementById("certModalX");
-    const certModalBodyX = document.getElementById("certModalBodyX");
-    const certModalCloseX = document.getElementById("certModalCloseX");
-
-    function buildCertTimelineX() {
-      certTimelineX.innerHTML = sortedCertsX.map((cert, index) => {
-        const sideClass = index % 2 === 0 ? "left-x" : "right-x";
-        return `
-          <div class="cert-item-x ${sideClass}">
-            <div class="cert-card-x" onclick="openCertModalX(${index})" tabindex="0" role="button" aria-label="Open certificate ${cert.title}">
-              <div class="cert-badge-x">Certificate</div>
-
-              <div class="cert-image-box-x">
-                <img
-                  src="${cert.image}"
-                  alt="${cert.title}"
-                  class="cert-image-x"
-                  loading="lazy"
-                  onerror="this.style.opacity='0.35'; this.alt='Image not found';"
-                />
-              </div>
-
-              <div class="cert-content-x">
-                <div class="cert-title-x">${cert.title}</div>
-
-                <div class="cert-date-x">
-                  <i class="fas fa-calendar-alt"></i>
-                  <span>${cert.displayDate}</span>
-                </div>
-
-                <div class="cert-desc-x">${cert.desc}</div>
-
-                <div class="cert-view-x">
-                  <i class="fas fa-expand"></i>
-                  <span>View Certificate</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openCertModalX(index) {
-      const cert = sortedCertsX[index];
-
-      certModalBodyX.innerHTML = `
-        <div class="cert-modal-grid-x">
-          <div class="cert-modal-image-wrap-x">
-            <img src="${cert.image}" alt="${cert.title}" class="cert-modal-image-x" />
-          </div>
-
-          <div class="cert-modal-info-x">
-            <h2>${cert.title}</h2>
-
-            <div class="cert-modal-date-x">
-              <i class="fas fa-calendar-check"></i>
-              <span>${cert.displayDate}</span>
-            </div>
-
-            <p>${cert.desc}</p>
-
-          </div>
-        </div>
-      `;
-
-      certModalX.classList.add("active");
-      certModalX.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeCertModalX() {
-      certModalX.classList.remove("active");
-      certModalX.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-    }
-
-    certModalCloseX.addEventListener("click", closeCertModalX);
-
-    certModalX.addEventListener("click", function(e) {
-      if (e.target === certModalX) {
-        closeCertModalX();
-      }
-    });
-
-    document.addEventListener("keydown", function(e) {
-      if (e.key === "Escape") {
-        closeCertModalX();
-      }
-    });
-
-    document.addEventListener("keydown", function(e) {
-      const activeCard = document.activeElement;
-      if ((e.key === "Enter" || e.key === " ") && activeCard && activeCard.classList.contains("cert-card-x")) {
-        activeCard.click();
-      }
-    });
-
-    buildCertTimelineX();
-  </script>
-
-  <script src="assets/js/language.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/components.js"></script>
+  <script src="assets/js/language.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/timeline.js" defer></script>
+  <script src="assets/js/components.js" defer></script>
 </body>
 </html>

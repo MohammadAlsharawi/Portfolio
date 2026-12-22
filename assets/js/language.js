@@ -1,183 +1,14 @@
-// Full Multilingual Support - English/Arabic RTL with ALL Skills/Projects
+/* ==========================================================================
+   English / Arabic (RTL) switcher.
+   The English copy lives in the HTML itself; Arabic strings live here and are
+   applied to elements carrying data-lang="key". Anything without an Arabic
+   string stays in English (project names, certificate titles, tech terms).
+   ========================================================================== */
+(() => {
+  'use strict';
 
-const translations = {
-  en: {
-    // Navigation
-    'nav-home': 'Home',
-    'nav-about': 'About',
-    'nav-skills': 'Skills',
-    'nav-projects': 'Projects',
-    'nav-experience': 'Experience',
-    'nav-education': 'Education',
-    'nav-certifications': 'Certifications',
-    'nav-services': 'Services',
-    'nav-testimonials': 'Testimonials',
-    'nav-contact': 'Contact',
-    'nav-Volunteering':'Volunteering',
-
-    // Hero & Common
-    'hero-name': 'Mohammad Ahmad Alsharawi',
-    'hero-subtitle': 'AI Engineer & Backend Developer',
-    'hero-academic': 'Informatics and Communications Engineering - Artificial Intelligence Major',
-    'hero-desc': 'Passionate AI Engineer and Backend Developer specializing in Laravel advanced systems, Machine Learning, Deep Learning, and LLM applications. Building intelligent, production-ready systems that scale and deliver real business value.',
-    'view-projects': 'View Projects',
-    'download-cv': 'Download CV',
-    'contact-me': 'Contact Me',
-    'about-me': 'About Me',
-    'my-skills': 'Skills & Tech Stack',
-    'my-projects': 'Featured Projects',
-    'my-experience': 'Experience',
-    'my-education': 'Education',
-    'certifications': 'Certifications',
-    'services': 'Services',
-    'testimonials': 'Testimonials',
-    'get-in-touch': 'Get In Touch',
-    'send-message': 'Send Message',
-
-    // Skills Categories
-    'programming-languages': 'Programming Languages',
-    'ai-ml-data': 'AI / ML / Data Science',
-    'backend-systems': 'Backend & Systems',
-    'devops-deployment': 'DevOps & Deployment',
-    'security-networking': 'Security & Networking',
-    'cloud-integrations': 'Cloud & Integrations',
-    'project-team': 'Project & Team Skills',
-    'real-time-systems': 'Real-Time / Advanced Systems',
-    'other-skills': 'Other Technical Skills',
-    // All Skills EN
-    'java': 'Java',
-    'git': 'Git',
-    'github': 'GitHub',
-    'gitlab': 'GitLab',
-    'postman': 'Postman',
-    'payment-gateways': 'Payment Gateways',
-    'network-security': 'Network Security',
-    'ethical-hacking': 'Ethical Hacking',
-    'cybersecurity': 'Cybersecurity',
-    'dns-management': 'DNS Management',
-    'security-management': 'Security Management',
-    'project-management': 'Project Management',
-    'time-management': 'Time Management',
-    'team-management': 'Team Management',
-    'communication': 'Communication',
-    'tensorflow': 'TensorFlow',
-    'pytorch': 'PyTorch',
-    'seaborn': 'Seaborn',
-    'pandas': 'Pandas',
-    'scikit-learn': 'Scikit-learn',
-    'numpy': 'NumPy',
-    'opencv': 'OpenCV',
-    'matplotlib': 'Matplotlib',
-    'system-administration': 'System Administration',
-    'authentication': 'Authentication',
-    'authorization': 'Authorization',
-    'docker': 'Docker',
-    'system-deployment': 'System Deployment',
-    'cloudflare': 'Cloudflare',
-    'cloud-applications': 'Cloud Applications',
-    'firebase': 'Firebase',
-    'pusher': 'Pusher',
-    'notification-systems': 'Notification Systems',
-    'sns': 'Amazon SNS',
-    'filament-dashboard': 'Filament Admin Dashboard',
-    'rag-systems': 'RAG Systems',
-    'generative-ai': 'Generative AI',
-    'fuzzy-systems': 'Fuzzy Systems',
-    'neural-networks': 'Neural Networks',
-    'prompt-engineering': 'Prompt Engineering',
-    'computer-vision': 'Computer Vision',
-    'llm': 'LLM',
-    'nlp': 'NLP',
-    'real-time-apps': 'Real-Time Applications',
-    'trading-systems': 'Trading Systems',
-    'payment-systems': 'Payment Systems',
-    'blockchain': 'Blockchain',
-    'icdl': 'ICDL',
-    'a-plus': 'A+',
-
-    // Projects Rifad & All New Tech
-    'rifad-title': 'Rifad',
-    'rifad-short': 'Nonprofit educational foundation for Syria',
-    'rifad-desc': 'Rifad is a non-governmental, nonprofit educational foundation dedicated to empowering teachers, developing students, and rebuilding the future of education in Syria through innovative programs, expert training, and community-driven initiatives.',
-    'rifad-role': 'Project Management, Backend API, Filament Admin Dashboard',
-    'rifad-tech': 'Laravel, Filament, MySQL',
-    'allnewtech-title': 'All New Tech UK',
-    'allnewtech-short': 'UK security & technology solutions',
-    'allnewtech-desc': 'UK-based security provider specialising in CCTV, alarms, access control, smart automation. Reliability & performance focused.',
-    'allnewtech-role': 'Project Management, Backend API, Filament Admin Dashboard',
-    'allnewtech-tech': 'Laravel, Filament, MySQL',
-
-    // Experience New Roles
-    'ai-engineer': 'AI Engineer',
-    'backend-developer': 'Backend Developer',
-    'experience-present': '2025 – Present',
-
-    // Rest of existing
-    'core-expertise': 'Core Expertise',
-    'highlights-ai': 'AI Solutions',
-    'highlights-laravel': 'Laravel Backend',
-    'highlights-integration': 'Production Integration',
-    'highlights-architecture': 'Clean Architecture',
-    'highlights-scalable': 'Scalable Development',
-    'who-i-am': 'Who I Am',
-    'my-focus': 'My Focus',
-    'professional-goal': 'Professional Goal',
-    'languages': 'Languages',
-    'arabic-native': 'Arabic (Native)',
-    'english-fluent': 'English (Fluent)',
-    'connect-me': 'Connect With Me',
-    'tools-daily': 'Tools I Use Daily',
-    'ai-ml': 'AI / Machine Learning',
-    'programming-langs': 'Programming Languages',
-    'laravel': 'Laravel',
-    'python': 'Python',
-    'mysql': 'MySQL',
-    'machine-learning': 'Machine Learning',
-    'deep-learning': 'Deep Learning',
-    'llm-apps': 'LLM Applications',
-    'cpp': 'C++',
-    'csharp': 'C#',
-    'php': 'PHP',
-    'html-css-js': 'HTML/CSS/JS',
-    'all': 'All',
-    'ai': 'AI/ML',
-    'backend': 'Backend',
-    'details': 'Details',
-    'code': 'Code',
-    'live': 'Live',
-    'problem-solved': 'Problem Solved',
-    'my-role': 'My Role',
-    'tech': 'Tech',
-    'features': 'Features',
-    'laravel-dev': 'Laravel Developer',
-    'aspdotnet-dev': 'ASP.NET Developer & Project Manager',
-    'aiu-university': 'Arab International University (AIU)',
-    'major-ai': 'Major: Artificial Intelligence',
-    'fifth-year': 'Fifth Year',
-    'grad-2027': 'Expected Graduation: July 2027',
-    'progress-grad': 'Progress to Graduation',
-    'icdl': 'ICDL Certificate',
-    'ai-ml-sol': 'AI/ML Solutions',
-    'laravel-backend': 'Laravel Backend',
-    'ai-integration': 'AI Integration',
-    'custom-apis': 'Custom APIs',
-    'system-arch': 'System Architecture',
-    'tech-consult': 'Technical Consulting',
-    'start-project': 'Start Your Project',
-    'client-testimonials': 'Client Testimonials',
-    'contact-info': 'Contact Information',
-    'name': 'Your Name',
-    'email': 'Your Email',
-    'subject': 'Subject',
-    'message': 'Your Message',
-    'form-success': 'Message sent successfully!',
-    'form-error': 'Please fill all fields correctly.',
-    'form-submitting': 'Sending...',
-    'copyright': '© 2024 Mohammad Ahmad Alsharawi. All rights reserved.',
-    'wa-number': '+963 939 795 817'
-  },
-  ar: {
-    // Navigation
+  /* Strings carried over from the original site (keys end in "-ar"; normalised below). */
+  const legacy = {
     'nav-home': 'الرئيسية',
     'nav-about': 'حولي',
     'nav-skills': 'المهارات',
@@ -188,8 +19,6 @@ const translations = {
     'nav-services': 'الخدمات',
     'nav-testimonials': 'الآراء',
     'nav-contact': 'التواصل',
-
-    // Categories AR
     'programming-languages-ar': 'لغات البرمجة',
     'ai-ml-data-ar': 'الذكاء الاصطناعي / التعلم الآلي / علوم البيانات',
     'backend-systems-ar': 'الخلفية والأنظمة',
@@ -199,7 +28,6 @@ const translations = {
     'project-team-ar': 'مهارات المشروع والفريق',
     'real-time-systems-ar': 'التطبيقات الزمنية / الأنظمة المتقدمة',
     'other-skills-ar': 'مهارات تقنية أخرى',
-    // Skills AR
     'java-ar': 'جافا',
     'git-ar': 'Git',
     'github-ar': 'GitHub',
@@ -249,7 +77,6 @@ const translations = {
     'blockchain-ar': 'بلوكشين',
     'icdl-ar': 'ICDL',
     'a-plus-ar': 'A+',
-    // Projects AR
     'rifad-title-ar': 'ريفاد',
     'rifad-short-ar': 'مؤسسة تعليمية غير ربحية سورية',
     'rifad-desc-ar': 'مؤسسة تعليمية غير ربحية مخصصة لتمكين المعلمين وتطوير الطلاب وإعادة بناء مستقبل التعليم في سوريا.',
@@ -260,43 +87,200 @@ const translations = {
     'allnewtech-desc-ar': 'مزود حلول أمن وتكنولوجيا بريطاني متخصص في CCTV، إنذارات، مراقبة وصول، أتمتة ذكية.',
     'allnewtech-role-ar': 'إدارة المشروع، API خلفية، لوحة Filament',
     'allnewtech-tech-ar': 'Laravel, Filament, MySQL',
-    // Experience AR
     'ai-engineer-ar': 'مهندس ذكاء اصطناعي',
     'backend-developer-ar': 'مطور خلفية',
     'experience-present-ar': '2025 – الحاضر',
-
-    // Existing AR translations (copied)
     'hero-name-ar': 'محمد أحمد الشعراوي',
-    // ... (all existing AR keys preserved)
+  };
+
+  /* Strings written for the redesigned pages. */
+  const added = {
+    "skip": "تخطَّ إلى المحتوى",
+    "brand-name": "محمد أحمد الشعراوي",
+    "brand-short": "محمد الشعراوي",
+    "menu": "القائمة",
+    "menu-foot": "مهندس ذكاء اصطناعي ومطوّر Backend",
+    "scroll": "مرّر للأسفل",
+    "next-chapter": "الفصل التالي",
+    "footer-mark": "الشعراوي",
+    "footer-name": "محمد أحمد الشعراوي",
+    "rights": "جميع الحقوق محفوظة.",
+    "nav-Volunteering": "التطوع",
+    "hero-eyebrow": "ملف الأعمال",
+    "hero-subtitle": "مهندس ذكاء اصطناعي ومطوّر Backend",
+    "hero-academic": "هندسة المعلوماتية والاتصالات - اختصاص الذكاء الاصطناعي",
+    "hero-desc": "مهندس ذكاء اصطناعي ومطوّر Backend شغوف، متخصص في أنظمة Laravel المتقدمة والتعلم الآلي والتعلم العميق وتطبيقات النماذج اللغوية الكبيرة. أبني أنظمة ذكية جاهزة للإنتاج وقابلة للتوسع.",
+    "view-projects": "عرض المشاريع",
+    "download-cv": "تحميل السيرة الذاتية",
+    "contact-me": "تواصل معي",
+    "portrait-tag": "ذكاء اصطناعي · Backend",
+    "chapter-focus": "التركيز",
+    "core-expertise": "الخبرات الأساسية",
+    "highlights-ai": "حلول الذكاء الاصطناعي",
+    "highlights-ai-d": "أنظمة تعلم آلي وتعلم عميق ونماذج لغوية جاهزة للإنتاج",
+    "highlights-laravel": "Laravel Backend",
+    "highlights-laravel-d": "واجهات برمجية ولوحات تحكم قابلة للتوسع",
+    "highlights-integration": "التكامل مع الإنتاج",
+    "highlights-integration-d": "دمج الذكاء الاصطناعي في أنظمة الإنتاج",
+    "highlights-architecture": "هندسة نظيفة",
+    "highlights-architecture-d": "هندسة نظيفة وجاهزية للإنتاج",
+    "highlights-scalable": "تطوير قابل للتوسع",
+    "highlights-scalable-d": "أنظمة ذكية قابلة للتوسع تحل مشكلات أعمال حقيقية",
+    "stat-certs": "شهادة",
+    "stat-projects": "مشاريع مميزة",
+    "stat-roles": "أدوار مهنية",
+    "stat-degree": "التقدم نحو التخرج",
+    "chapter-journey": "الرحلة",
+    "explore": "استكشف الموقع",
+    "about-hero-desc": "مهندس ذكاء اصطناعي ومطوّر Backend شغوف ببناء أنظمة ذكية جاهزة للإنتاج.",
+    "experience-hero-desc": "خبرة شاملة في هندسة الذكاء الاصطناعي وتطوير الـ Backend مع أنظمة إنتاجية.",
+    "education-hero-desc": "خلفية أكاديمية في هندسة الذكاء الاصطناعي.",
+    "certs-hero-desc": "شهادات مهنية تثبت خبرتي التقنية.",
+    "skills-hero-desc": "خبرة تقنية شاملة في الذكاء الاصطناعي والـ Backend وDevOps والأمن وغيرها.",
+    "projects-hero-desc": "أعمال مختارة تُعرض كدراسات حالة هندسية.",
+    "services-hero-desc": "خدمات عالية الجودة في الذكاء الاصطناعي وتطوير الـ Backend لأعمالك.",
+    "vol-hero-desc": "رحلتي في العمل التطوعي وخبرتي القيادية.",
+    "contact-hero-desc": "لا تتردد في التواصل معي في أي وقت.",
+    "closing-eyebrow": "لديك نظام في بالك؟",
+    "closing-title": "لنبنِ معًا شيئًا ذكيًا",
+    "start-project": "ابدأ مشروعك",
+    "about-me": "نبذة عنّي",
+    "my-experience": "الخبرة المهنية",
+    "my-education": "الخلفية الأكاديمية",
+    "certs-title": "شهادات وإنجازات",
+    "skills-title": "المهارات التقنية",
+    "projects-title": "أعمال مختارة",
+    "services-title": "الخدمات المهنية",
+    "vol-title": "العمل التطوعي",
+    "contact-title": "لنتحدث",
+    "who-i-am": "من أنا",
+    "who-i-am-desc": "محمد أحمد الشعراوي، طالب في السنة الخامسة في الجامعة العربية الدولية (AIU) اختصاص الذكاء الاصطناعي. التخرج المتوقع: تموز 2027.",
+    "about-specialization": "أتقن العربية والإنجليزية. التخصص الرئيسي: مهندس ذكاء اصطناعي ومطوّر Backend (Laravel).",
+    "my-focus": "تركيزي",
+    "focus-ai": "الذكاء الاصطناعي والتعلم الآلي",
+    "focus-dl": "التعلم العميق وتطبيقات النماذج اللغوية",
+    "focus-backend": "تطوير الـ Backend وأنظمة Laravel المتقدمة",
+    "focus-integration": "دمج الذكاء الاصطناعي في أنظمة الإنتاج",
+    "professional-goal": "الهدف المهني",
+    "goal-desc": "بناء أنظمة ذكية قابلة للتوسع تحل مشكلات أعمال حقيقية. أركّز على الهندسة النظيفة وجاهزية الإنتاج والتكامل السلس بين الذكاء الاصطناعي والـ Backend.",
+    "languages": "اللغات",
+    "lang-ar": "العربية",
+    "lang-en": "الإنجليزية",
+    "lang-native": "اللغة الأم",
+    "lang-fluent": "بطلاقة",
+    "milestones": "المحطات",
+    "role-label": "دور",
+    "experience-now": "حتى الآن",
+    "exp-ai-d": "تطوير أنظمة ذكية بتقنيات التعلم الآلي والتعلم العميق ودمج النماذج اللغوية وأنظمة RAG والشبكات العصبية ونشر حلول الذكاء الاصطناعي في الإنتاج.",
+    "laravel-dev": "مطوّر Laravel",
+    "exp-laravel-d": "أنظمة Backend قابلة للتوسع وواجهات برمجية وتحسين قواعد البيانات ومعماريات إنتاجية.",
+    "exp-instructor": "مدرّب ومرشد Laravel",
+    "aspdotnet-dev": "مطوّر ASP.NET ومدير مشروع",
+    "exp-asp-d": "إدارة المشاريع وتطوير Backend بـ .NET وتكامل قواعد البيانات وتنسيق الفريق.",
+    "machine-learning": "التعلم الآلي",
+    "deep-learning": "التعلم العميق",
+    "llm": "نماذج لغوية كبيرة (LLM)",
+    "llm-apps": "تطبيقات النماذج اللغوية",
+    "laravel": "Laravel",
+    "mysql": "MySQL",
+    "rest-apis": "REST APIs",
+    "csharp": "C#",
+    "cpp": "C++",
+    "php": "PHP",
+    "python": "Python",
+    "html-css-js": "HTML/CSS/JS",
+    "aiu-short": "الجامعة العربية الدولية",
+    "aiu-university": "الجامعة العربية الدولية (AIU)",
+    "edu-faculty": "هندسة المعلوماتية والاتصالات",
+    "major-ai": "الاختصاص: الذكاء الاصطناعي",
+    "fifth-year": "السنة الخامسة",
+    "grad-2027": "التخرج المتوقع: تموز 2027",
+    "progress-grad": "التقدم نحو التخرج",
+    "progress-sub": "اكتمال المسيرة الأكاديمية",
+    "edu-in-progress": "قيد الدراسة",
+    "edu-label": "التعليم",
+    "edu-expected": "متوقع",
+    "edu-graduation": "التخرج",
+    "cert-label": "شهادة",
+    "certs-count": "شهادة، الأحدث أولًا — اختر أي شهادة لعرضها كاملة.",
+    "year-only": "السنة",
+    "vol-label": "تطوع",
+    "vol-1-d": "انتقلت من دور المتطوع إلى قيادة مشروع تطوير البرمجيات، وأدير حاليًا فريق المتطوعين والعمليات اللوجستية وفريق البرمجيات لإنجاز فعاليات المبادرة وسير العمل بسلاسة.",
+    "vol-2-d": "تمت ترقيتي إلى قائد فريق حيث أدرت المتطوعين ونظّمت المهام ونسّقت الفعاليات وأشرفت على فرق المتطوعين خلال الأنشطة والحملات.",
+    "vol-3-d": "عملت كمتطوع عام شاركت في تنظيم الفعاليات ومساعدة الفرق ودعم العمليات اللوجستية والمساهمة في الأنشطة الإنسانية والمجتمعية.",
+    "tech": "التقنيات",
+    "my-role": "دوري",
+    "blink-desc": "نظام ERP متكامل لشركة Blink Advertising لإدارة الحجوزات والجداول عبر شاشات Flex والإلكترونية والخارجية المنظّمة في فترات زمنية. يتضمن خريطة شوارع تفاعلية تعرض موقع كل لوحة أو شاشة مع تفاصيلها ومعاينات الفيديو، وإشعارات آلية، وأربعة أنواع من التقارير لكل فئة شاشات.",
+    "dual-desc": "نظام ERP موحّد يجمع بيئتَي إدارة ضمن منصة واحدة لنفس المالك لإدارة وكالة إيمان شبيب ومشروع الفنون الرقمية (برعاية وزارة الثقافة)، ويغطي الأمور المالية والموظفين والمتطوعين والمستخدمين والصلاحيات.",
+    "ant-desc": "مزود حلول أمن وتكنولوجيا بريطاني متخصص في أنظمة CCTV وأنظمة الإنذار والتحكم بالدخول والأتمتة الذكية للعقارات السكنية والتجارية، مع تركيز كبير على الموثوقية والأداء وراحة البال.",
+    "dae-desc": "منصة لتعزيز الفنون الرقمية والتفاعلية المعاصرة كامتداد طبيعي للفنون البصرية التقليدية. تهدف إلى ترسيخ حضور الفنون الرقمية في المنظومة الثقافية وخلق مساحة داعمة للمستقلين والفنانين في مجالات مثل التصميم الغرافيكي والرسم الرقمي والخط والتصوير الفوتوغرافي والموشن غرافيك ومونتاج الفيديو. وإلى جانب كونها معرضًا افتراضيًا، يعمل الموقع كبوابة تعليمية وتفاعلية يستطيع الزوار من خلالها اكتشاف ورش العمل والمحاضرات المتخصصة والتسجيل فيها مباشرة.",
+    "ai-ml-sol": "حلول الذكاء الاصطناعي والتعلم الآلي",
+    "ai-ml-sol-desc": "نماذج ذكاء اصطناعي مخصصة وخطوط معالجة للتعلم الآلي ودمج النماذج اللغوية في تطبيقاتك. تعلم آلي وتعلم عميق ونشر في الإنتاج.",
+    "laravel-backend": "Laravel Backend",
+    "laravel-backend-desc": "واجهات برمجية قابلة للتوسع ومصادقة ولوحات تحكم للمؤسسات بمعمارية Laravel متقدمة.",
+    "ai-integration": "دمج الذكاء الاصطناعي",
+    "ai-integration-desc": "دمج سلس للذكاء الاصطناعي في الأنظمة القائمة وبيئات الإنتاج بمعمارية نظيفة وقابلة للتوسع.",
+    "custom-apis": "واجهات برمجية مخصصة",
+    "custom-apis-desc": "واجهات REST وأنظمة زمن حقيقي وخدمات مصغّرة بأداء وأمان عاليين.",
+    "system-arch": "هندسة الأنظمة",
+    "system-arch-desc": "استشارات الهندسة النظيفة وتصميم أنظمة قابلة للتوسع وتنفيذها وفق أفضل الممارسات.",
+    "tech-consult": "استشارات تقنية",
+    "tech-consult-desc": "إرشاد خبير في الذكاء الاصطناعي والـ Backend وتصميم الأنظمة واستراتيجيات التحسين.",
+    "connect-me": "تواصل معي",
+    "contact-big": "هل لديك مشروع أو فكرة أو سؤال؟",
+    "send-message": "إرسال رسالة",
+    "name": "اسمك",
+    "email": "بريدك الإلكتروني",
+    "subject": "الموضوع",
+    "message": "رسالتك"
+  };
+
+  const AR = {};
+  Object.keys(legacy).forEach(k => { AR[k.endsWith('-ar') ? k.slice(0, -3) : k] = legacy[k]; });
+  Object.assign(AR, added);
+
+  const root = document.documentElement;
+  const originals = new WeakMap();
+  let current = 'en';
+  try { current = localStorage.getItem('lang') === 'ar' ? 'ar' : 'en'; } catch (_) { /* storage blocked */ }
+
+  const nodes = () => Array.from(document.querySelectorAll('[data-lang]'));
+
+  function syncButton() {
+    const btn = document.querySelector('.language-switcher');
+    if (!btn) return;
+    btn.textContent = current === 'en' ? 'AR' : 'EN';
+    btn.setAttribute('aria-label', current === 'en' ? 'التبديل إلى العربية (Switch to Arabic)' : 'Switch to English');
+    btn.setAttribute('lang', current === 'en' ? 'ar' : 'en');
   }
-};
 
-let currentLang = localStorage.getItem('lang') || 'en';
+  function apply(lang) {
+    current = lang;
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes().forEach(el => {
+      if (!originals.has(el)) originals.set(el, el.innerHTML);   // English source of truth
+      const key = el.dataset.lang;
+      if (lang === 'ar' && AR[key] !== undefined) el.textContent = AR[key];
+      else el.innerHTML = originals.get(el);
+    });
+    syncButton();
+    window.dispatchEvent(new Event('resize'));                   // let the scroll engine re-measure
+  }
 
-function initLanguage() {
-  applyLanguage(currentLang);
-  const switcher = document.querySelector('.language-switcher');
-  if (switcher) switcher.textContent = currentLang === 'en' ? 'AR' : 'EN';
-}
+  function switchLanguage(lang) {
+    try { localStorage.setItem('lang', lang); } catch (_) { /* ignore */ }
+    apply(lang);
+  }
 
-function switchLanguage(lang) {
-  currentLang = lang;
-  localStorage.setItem('lang', lang);
-  applyLanguage(lang);
-}
+  function init() {
+    nodes().forEach(el => originals.set(el, el.innerHTML));
+    if (current === 'ar') apply('ar'); else syncButton();
+    const btn = document.querySelector('.language-switcher');
+    if (btn) btn.addEventListener('click', () => switchLanguage(current === 'en' ? 'ar' : 'en'));
+  }
 
-function applyLanguage(lang) {
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.body.classList.toggle('rtl-mode', lang === 'ar');
-  document.querySelectorAll('[data-lang]').forEach(el => {
-    const key = el.dataset.lang;
-    if (translations[lang][key]) el.textContent = translations[lang][key];
-  });
-}
-
-document.addEventListener('DOMContentLoaded', initLanguage);
-
-window.switchLanguage = switchLanguage;
-window.translations = translations;
-
+  window.switchLanguage = switchLanguage;
+  window.translations = { ar: AR };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

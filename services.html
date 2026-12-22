@@ -1,122 +1,171 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-lang="nav-services">Services | Mohammad Alsharawi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services — Mohammad Alsharawi</title>
+  <meta name="description" content="AI/ML solutions, Laravel backend, AI integration, custom APIs, system architecture and technical consulting from Mohammad Alsharawi.">
+  <meta name="author" content="Mohammad Ahmad Alsharawi">
+  <meta name="theme-color" content="#07090c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mohammad Ahmad Alsharawi">
+  <meta property="og:title" content="Services — Mohammad Alsharawi">
+  <meta property="og:description" content="AI/ML solutions, Laravel backend, AI integration, custom APIs, system architecture and technical consulting from Mohammad Alsharawi.">
+  <meta property="og:image" content="assets/images/profile.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-style='italic' text-anchor='middle' fill='%234be3ff'%3EMA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <script>(function(d){var r=d.documentElement;r.classList.add('js');var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;r.classList.add(m?'no-motion':'is-entering');try{if(localStorage.getItem('lang')==='ar'){r.lang='ar';r.dir='rtl';}}catch(e){}setTimeout(function(){if(!window.__pfReady){r.classList.remove('is-entering','js');}},5000);})(document);</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="index.html" class="logo" aria-label="Home">
-          <img src="assets/images/profile.jpg"
-              alt="Mohammad Alsharawi"
-              class="navbar-profile-img">
+  <a class="skip-link" href="#main" data-lang="skip">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain__label">
+      <span class="curtain__count">000</span>
+      <span class="curtain__title" data-lang="brand-name">Mohammad Ahmad Alsharawi</span>
+      <span class="curtain__bar"><i></i></span>
+    </div>
+  </div>
 
-          <span>Mohammad Alsharawi</span>
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="index.html" aria-label="Mohammad Ahmad Alsharawi — Home">
+        <img class="brand__img" src="assets/images/profile.jpg" width="42" height="42" alt="">
+        <span class="brand__name" data-lang="brand-short">Mohammad Alsharawi</span>
       </a>
-      <ul class="navbar-nav">
-        <li><a href="index.html" class="nav-link" data-lang="nav-home" aria-label="Home"></a></li>
-        <li><a href="about.html" class="nav-link" data-lang="nav-about" aria-label="About"></a></li>
-        <li><a href="skills.html" class="nav-link" data-lang="nav-skills" aria-label="Skills"></a></li>
-        <li><a href="projects.html" class="nav-link" data-lang="nav-projects" aria-label="Projects"></a></li>
-        <li><a href="experience.html" class="nav-link" data-lang="nav-experience" aria-label="Experience"></a></li>
-        <li><a href="education.html" class="nav-link" data-lang="nav-education" aria-label="Education"></a></li>
-        <li><a href="certifications.html" class="nav-link" data-lang="nav-certifications" aria-label="Certifications"></a></li>
-        <li><a href="services.html" class="nav-link active" data-lang="nav-services" aria-label="Services"></a></li>
-        <li><a href="volunteers.html" class="nav-link" data-lang="nav-Volunteering">Volunteering</a></li>
-        <li><a href="contact.html" class="nav-link" data-lang="nav-contact" aria-label="Contact"></a></li>
-      </ul>
-      <button class="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="about.html" data-lang="nav-about">About</a>
+        <a class="nav__link" href="experience.html" data-lang="nav-experience">Experience</a>
+        <a class="nav__link" href="projects.html" data-lang="nav-projects">Projects</a>
+        <a class="nav__link" href="contact.html" data-lang="nav-contact">Contact</a>
+      </nav>
+      <div class="nav__tools">
+        <button class="chip-btn lang-btn language-switcher" type="button" aria-label="Switch to Arabic">AR</button>
+        <button class="chip-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+          <span data-lang="menu">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu" aria-label="Site index">
+    <div class="menu__grid">
+      <div class="menu__list">
+        <a class="menu__link" style="--i:0" href="index.html"><small>01</small><span data-lang="nav-home">Home</span></a>
+        <a class="menu__link" style="--i:1" href="about.html"><small>02</small><span data-lang="nav-about">About</span></a>
+        <a class="menu__link" style="--i:2" href="experience.html"><small>03</small><span data-lang="nav-experience">Experience</span></a>
+        <a class="menu__link" style="--i:3" href="education.html"><small>04</small><span data-lang="nav-education">Education</span></a>
+        <a class="menu__link" style="--i:4" href="certifications.html"><small>05</small><span data-lang="nav-certifications">Certifications</span></a>
+        <a class="menu__link" style="--i:5" href="skills.html"><small>06</small><span data-lang="nav-skills">Skills</span></a>
+        <a class="menu__link" style="--i:6" href="projects.html"><small>07</small><span data-lang="nav-projects">Projects</span></a>
+        <a class="menu__link" style="--i:7" href="services.html" aria-current="page"><small>08</small><span data-lang="nav-services">Services</span></a>
+        <a class="menu__link" style="--i:8" href="volunteers.html"><small>09</small><span data-lang="nav-Volunteering">Volunteering</span></a>
+        <a class="menu__link" style="--i:9" href="contact.html"><small>10</small><span data-lang="nav-contact">Contact</span></a>
+      </div>
+    </div>
+    <div class="menu__foot">
+      <span class="mono" data-lang="menu-foot">AI Engineer &amp; Backend Developer</span>
+      <div class="socials">
+        <a class="social" href="mailto:eng.mohammadalsharawi@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        <a class="social" href="https://wa.me/963939795817" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+        <a class="social" href="https://github.com/MohammadAlsharawi" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+        <a class="social" href="https://gitlab.com/MohammedAlsharawi" target="_blank" rel="noopener" aria-label="GitLab"><i class="fab fa-gitlab" aria-hidden="true"></i></a>
+        <a class="social" href="https://www.linkedin.com/in/mohammad-alsharawi?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+      </div>
     </div>
   </nav>
 
-  <!-- Services Hero -->
-  <section class="hero animate" id="hero">
-    <div class="hero-content">
-      <h1 data-lang="services">Professional Services</h1>
-      <p data-lang="services-hero-desc">High-quality AI and backend development services for your business.</p>
-    </div>
-  </section>
+  <main id="main" tabindex="-1">
 
-  <!-- Services Grid -->
-  <section class="section animate" id="services">
-    <div class="grid">
-      <div class="card animate delay-1">
-        <i class="fas fa-robot" aria-hidden="true" style="font-size: 4.5rem; color: var(--accent); margin-bottom: 1.5rem;"></i>
-        <h3 data-lang="ai-ml-sol">AI/ML Solutions</h3>
-        <p data-lang="ai-ml-sol-desc">Custom AI models, ML pipelines, LLM integration for your applications. Machine Learning, Deep Learning, production deployment.</p>
+    <section class="hero hero--page" data-camera>
+      <div class="hero__bg" aria-hidden="true"><div class="hero__grid-lines"></div></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="wrap hero__body">
+        <span class="eyebrow" data-r>08 — <span data-lang="nav-services">Services</span></span>
+        <h1 class="display display--xl hero__name" data-split data-lang="services-title">Professional <em>services</em></h1>
+        <p class="hero__sub" data-r data-d="350" data-lang="services-hero-desc">High-quality AI and backend development services for your business.</p>
       </div>
-      <div class="card animate delay-2">
-        <i class="fab fa-laravel" aria-hidden="true" style="font-size: 4.5rem; color: #ff2d20; margin-bottom: 1.5rem;"></i>
-        <h3 data-lang="laravel-backend">Laravel Backend</h3>
-        <p data-lang="laravel-backend-desc">Scalable APIs, authentication, enterprise dashboards with Laravel advanced architecture.</p>
+      <div class="wrap hero__meta">
+        <span class="scroll-cue mono"><i></i><span data-lang="scroll">Scroll</span></span>
+        <span class="mono hide-sm" data-lang="brand-name">Mohammad Ahmad Alsharawi</span>
       </div>
-      <div class="card animate delay-3">
-        <i class="fas fa-plug" aria-hidden="true" style="font-size: 4.5rem; color: var(--accent); margin-bottom: 1.5rem;"></i>
-        <h3 data-lang="ai-integration">AI Integration</h3>
-        <p data-lang="ai-integration-desc">Seamless AI into existing systems and production environments with clean, scalable architecture.</p>
-      </div>
-      <div class="card animate delay-1">
-        <i class="fas fa-server" aria-hidden="true" style="font-size: 4.5rem; color: var(--accent); margin-bottom: 1.5rem;"></i>
-        <h3 data-lang="custom-apis">Custom APIs</h3>
-        <p data-lang="custom-apis-desc">RESTful APIs, real-time systems, microservices with high performance and security.</p>
-      </div>
-      <div class="card animate delay-2">
-        <i class="fas fa-cogs" aria-hidden="true" style="font-size: 4.5rem; color: var(--accent); margin-bottom: 1.5rem;"></i>
-        <h3 data-lang="system-arch">System Architecture</h3>
-        <p data-lang="system-arch-desc">Clean architecture consulting, scalable system design and implementation following best practices.</p>
-      </div>
-      <div class="card animate delay-3">
-        <i class="fas fa-headset" aria-hidden="true" style="font-size: 4.5rem; color: var(--accent); margin-bottom: 1.5rem;"></i>
-        <h3 data-lang="tech-consult">Technical Consulting</h3>
-        <p data-lang="tech-consult-desc">Expert guidance on AI, backend, system design and optimization strategies.</p>
-      </div>
-    </div>
-    <div style="text-align: center; margin-top: 5rem;">
-      <a href="contact.html" class="btn btn-primary" style="font-size: 1.3rem; padding: 1.5rem 4rem;" data-lang="start-project">
-        <i class="fas fa-rocket" aria-hidden="true"></i> Start Your Project
-      </a>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
+    <section class="section">
+      <div class="wrap">
+        <div class="service" data-r>
+          <span class="service__n">01</span>
+          <h2 class="service__t"><i class="fas fa-robot" aria-hidden="true"></i><span data-lang="ai-ml-sol">AI/ML Solutions</span></h2>
+          <p class="service__d" data-lang="ai-ml-sol-desc">Custom AI models, ML pipelines, LLM integration for your applications. Machine Learning, Deep Learning, production deployment.</p>
+        </div>
+        <div class="service" data-r>
+          <span class="service__n">02</span>
+          <h2 class="service__t"><i class="fab fa-laravel" aria-hidden="true"></i><span data-lang="laravel-backend">Laravel Backend</span></h2>
+          <p class="service__d" data-lang="laravel-backend-desc">Scalable APIs, authentication, enterprise dashboards with Laravel advanced architecture.</p>
+        </div>
+        <div class="service" data-r>
+          <span class="service__n">03</span>
+          <h2 class="service__t"><i class="fas fa-plug" aria-hidden="true"></i><span data-lang="ai-integration">AI Integration</span></h2>
+          <p class="service__d" data-lang="ai-integration-desc">Seamless AI into existing systems and production environments with clean, scalable architecture.</p>
+        </div>
+        <div class="service" data-r>
+          <span class="service__n">04</span>
+          <h2 class="service__t"><i class="fas fa-server" aria-hidden="true"></i><span data-lang="custom-apis">Custom APIs</span></h2>
+          <p class="service__d" data-lang="custom-apis-desc">RESTful APIs, real-time systems, microservices with high performance and security.</p>
+        </div>
+        <div class="service" data-r>
+          <span class="service__n">05</span>
+          <h2 class="service__t"><i class="fas fa-cogs" aria-hidden="true"></i><span data-lang="system-arch">System Architecture</span></h2>
+          <p class="service__d" data-lang="system-arch-desc">Clean architecture consulting, scalable system design and implementation following best practices.</p>
+        </div>
+        <div class="service" data-r>
+          <span class="service__n">06</span>
+          <h2 class="service__t"><i class="fas fa-headset" aria-hidden="true"></i><span data-lang="tech-consult">Technical Consulting</span></h2>
+          <p class="service__d" data-lang="tech-consult-desc">Expert guidance on AI, backend, system design and optimization strategies.</p>
+        </div>
+        <div style="margin-top:clamp(3rem,8vh,5rem);text-align:center" data-r>
+          <a class="btn btn--solid btn--big" href="contact.html" data-magnetic><i class="fas fa-rocket" aria-hidden="true"></i> <span data-lang="start-project">Start Your Project</span></a>
+        </div>
+      </div>
+    </section>
+
+    <a class="next" href="volunteers.html" data-cursor="Go">
+      <div class="wrap">
+        <span class="eyebrow" data-lang="next-chapter">Next chapter</span>
+        <div class="next__row">
+          <h2 class="display display--md next__t" data-lang="nav-Volunteering">Volunteering</h2>
+          <span class="next__a" aria-hidden="true">→</span>
+        </div>
+      </div>
+    </a>
+  </main>
+
   <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-text">
-        <p data-lang="copyright">&copy; 2024 Mohammad Ahmad Alsharawi. All rights reserved.</p>
+    <div class="wrap">
+      <div class="footer__mark" aria-hidden="true" data-lang="footer-mark">Alsharawi</div>
+      <div class="footer__row">
+        <p>&copy; <span data-year>2026</span> <span data-lang="footer-name">Mohammad Ahmad Alsharawi</span>. <span data-lang="rights">All rights reserved.</span></p>
+        <div class="socials">
+        <a class="social" href="mailto:eng.mohammadalsharawi@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        <a class="social" href="https://wa.me/963939795817" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+        <a class="social" href="https://github.com/MohammadAlsharawi" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+        <a class="social" href="https://gitlab.com/MohammedAlsharawi" target="_blank" rel="noopener" aria-label="GitLab"><i class="fab fa-gitlab" aria-hidden="true"></i></a>
+        <a class="social" href="https://www.linkedin.com/in/mohammad-alsharawi?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
       </div>
-      <div class="footer-icons">
-        <a href="mailto:eng.mohammadalsharawi@gmail.com" class="footer-icon" aria-label="Email Mohammad Alsharawi" title="Send Email" rel="noopener">
-          <i class="fas fa-envelope" aria-hidden="true"></i>
-        </a>
-        <a href="https://wa.me/963939795817" class="footer-icon" aria-label="WhatsApp Mohammad Alsharawi" title="WhatsApp Chat" target="_blank" rel="noopener">
-          <i class="fab fa-whatsapp" aria-hidden="true"></i>
-        </a>
-        <a href="https://github.com/MohammadAlsharawi" class="footer-icon" aria-label="GitHub Mohammad Alsharawi" title="GitHub Profile" target="_blank" rel="noopener">
-          <i class="fab fa-github" aria-hidden="true"></i>
-        </a>
-        <a href="https://gitlab.com/MohammedAlsharawi" class="footer-icon" aria-label="GitLab Mohammad Alsharawi" title="GitLab Profile" target="_blank" rel="noopener">
-          <i class="fab fa-gitlab" aria-hidden="true"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/mohammad-alsharawi?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" class="footer-icon" aria-label="LinkedIn Mohammad Alsharawi" title="LinkedIn Profile" target="_blank" rel="noopener">
-          <i class="fab fa-linkedin" aria-hidden="true"></i>
-        </a>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/language.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/components.js"></script>
+  <button class="to-top" type="button" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+
+  <script src="assets/js/language.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>

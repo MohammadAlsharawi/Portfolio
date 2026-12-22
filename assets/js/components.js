@@ -1,130 +1,121 @@
-// Shared portfolio components: contact form, modals, carousels and progress bars.
-// Add real EmailJS IDs below only if EmailJS is configured for this site.
-const EMAILJS_CONFIG = {
-  serviceId: '',
-  templateId: '',
-  publicKey: ''
-};
+/* ==========================================================================
+   Components: contact form + certificate lightbox (native <dialog>).
+   Add real EmailJS ids below only if EmailJS is configured for this site;
+   otherwise the form opens the visitor's mail client with the message filled in.
+   ========================================================================== */
+(() => {
+  'use strict';
 
-function hasEmailJSConfig() {
-  return Boolean(EMAILJS_CONFIG.serviceId && EMAILJS_CONFIG.templateId && EMAILJS_CONFIG.publicKey);
-}
+  const EMAILJS_CONFIG = { serviceId: '', templateId: '', publicKey: '' };
+  const CONTACT_EMAIL = 'eng.mohammadalsharawi@gmail.com';
+  const hasEmailJS = () => Boolean(EMAILJS_CONFIG.serviceId && EMAILJS_CONFIG.templateId && EMAILJS_CONFIG.publicKey && window.emailjs);
 
-function showFormMessage(message, type = 'success') {
-  const alert = document.createElement('div');
-  alert.className = `form-message ${type}`;
-  alert.setAttribute('role', 'status');
-  alert.textContent = message;
-  document.body.appendChild(alert);
-  window.setTimeout(() => alert.remove(), 4000);
-}
-
-function initContactForm() {
-  const form = document.getElementById('contact-form');
-  if (!form) return;
-
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
+  /* ---------- contact form ---------------------------------------------- */
+  function initContactForm() {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+    const status = form.querySelector('.form__status');
     const button = form.querySelector('button[type="submit"]');
-    const original = button?.innerHTML || '';
-    const data = new FormData(form);
-    const name = String(data.get('name') || '').trim();
-    const email = String(data.get('email') || '').trim();
-    const subject = String(data.get('subject') || 'Portfolio Contact').trim();
-    const message = String(data.get('message') || '').trim();
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const say = (msg, kind) => {
+      status.textContent = msg;
+      status.className = 'form__status' + (kind ? ' is-' + kind : '');
+    };
 
-    if (!name || !validEmail || !message) {
-      showFormMessage('Please fill in your name, a valid email, and your message.', 'error');
+    form.addEventListener('input', e => e.target.closest('.field')?.classList.remove('is-invalid'));
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const subject = String(data.get('subject') || '').trim() || 'Portfolio contact';
+      const message = String(data.get('message') || '').trim();
+
+      const invalid = [];
+      if (!name) invalid.push('name');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) invalid.push('email');
+      if (!message) invalid.push('message');
+      form.querySelectorAll('.field').forEach(f => f.classList.toggle('is-invalid', invalid.includes(f.querySelector('input, textarea').name)));
+      if (invalid.length) {
+        say(form.dataset.errorText || 'Please fill in your name, a valid email and your message.', 'error');
+        form.querySelector(`[name="${invalid[0]}"]`).focus();
+        return;
+      }
+
+      button.disabled = true;
+      say('…', '');
+      try {
+        if (hasEmailJS()) {
+          window.emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
+          await window.emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, { from_name: name, from_email: email, subject, message });
+          form.reset();
+          say(form.dataset.okText || 'Thank you — your message was sent.', 'ok');
+        } else {
+          const body = `${message}\n\n— ${name} (${email})`;
+          window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          say(form.dataset.mailText || 'Opening your email app…', 'ok');
+        }
+      } catch (err) {
+        console.error('Contact form error:', err);
+        say(form.dataset.failText || 'The message could not be sent. Please use the email link instead.', 'error');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  /* ---------- certificate lightbox -------------------------------------- */
+  function initLightbox() {
+    const dialog = document.getElementById('lightbox');
+    const triggers = Array.from(document.querySelectorAll('[data-lightbox]'));
+    if (!dialog || !triggers.length) return;
+    if (typeof dialog.showModal !== 'function') {          // very old browsers: open the image itself
+      triggers.forEach(t => t.addEventListener('click', () => window.open(t.dataset.full, '_blank', 'noopener')));
       return;
     }
+    const img = dialog.querySelector('.lightbox__img img');
+    const title = dialog.querySelector('.lightbox__title');
+    const date = dialog.querySelector('.lightbox__date');
+    const desc = dialog.querySelector('.lightbox__desc');
+    const count = dialog.querySelector('.lightbox__count');
+    let index = 0;
+    let opener = null;
 
-    if (button) {
-      button.disabled = true;
-      button.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Sending...';
-    }
+    const show = i => {
+      index = (i + triggers.length) % triggers.length;
+      const t = triggers[index];
+      img.src = t.dataset.full;
+      img.alt = t.dataset.title;
+      img.width = Number(t.dataset.w) || 1100;
+      img.height = Number(t.dataset.h) || 800;
+      title.textContent = t.dataset.title;
+      date.textContent = t.dataset.date;
+      desc.textContent = t.dataset.desc;
+      count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(triggers.length).padStart(2, '0')}`;
+    };
 
-    try {
-      if (hasEmailJSConfig() && window.emailjs) {
-        window.emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
-        await window.emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
-          from_name: name, from_email: email, subject, message
-        });
-        form.reset();
-        showFormMessage('Thank you! Your message was sent successfully.', 'success');
-      } else {
-        const body = `${message}\n\nFrom: ${name} (${email})`;
-        window.location.href = `mailto:eng.mohammadalsharawi@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      }
-    } catch (error) {
-      console.error('Contact form error:', error);
-      showFormMessage('The form could not send the message. Please use the email link instead.', 'error');
-    } finally {
-      if (button) { button.disabled = false; button.innerHTML = original; }
-    }
-  });
-}
-
-function openModal(modalId, contentId) {
-  const modal = document.getElementById(modalId);
-  const source = document.getElementById(contentId);
-  const body = modal?.querySelector('#modal-body');
-  if (!modal || !source || !body) return;
-  body.innerHTML = source.innerHTML;
-  modal.classList.add('active');
-  document.body.classList.add('no-scroll');
-}
-function closeModal(modalId) {
-  document.getElementById(modalId)?.classList.remove('active');
-  document.body.classList.remove('no-scroll');
-}
-
-class TestimonialCarousel {
-  constructor(selector) {
-    this.carousel = typeof selector === 'string' ? document.querySelector(selector) : selector;
-    if (!this.carousel) return;
-    this.track = this.carousel.querySelector('.carousel-track');
-    this.cards = [...this.carousel.querySelectorAll('.testimonial-card')];
-    this.currentIndex = 0;
-    this.timer = null;
-    if (!this.track || this.cards.length < 2) return;
-    this.update();
-    this.start();
-    this.carousel.addEventListener('mouseenter', () => this.stop());
-    this.carousel.addEventListener('mouseleave', () => this.start());
+    triggers.forEach((t, i) => t.addEventListener('click', () => {
+      opener = t;
+      show(i);
+      dialog.showModal();
+      document.body.classList.add('is-locked');
+    }));
+    dialog.querySelector('[data-lb-prev]').addEventListener('click', () => show(index - 1));
+    dialog.querySelector('[data-lb-next]').addEventListener('click', () => show(index + 1));
+    dialog.querySelector('.lightbox__close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });   // backdrop click
+    dialog.addEventListener('close', () => {
+      document.body.classList.remove('is-locked');
+      img.removeAttribute('src');
+      opener && opener.focus({ preventScroll: true });
+    });
+    dialog.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') show(index + (document.dir === 'rtl' ? -1 : 1));
+      if (e.key === 'ArrowLeft') show(index + (document.dir === 'rtl' ? 1 : -1));
+    });
   }
-  update() { this.track.style.transform = `translateX(-${this.currentIndex * 100}%)`; }
-  next() { this.currentIndex = (this.currentIndex + 1) % this.cards.length; this.update(); }
-  start() { this.stop(); this.timer = window.setInterval(() => this.next(), 6000); }
-  stop() { if (this.timer) window.clearInterval(this.timer); }
-}
 
-function animateProgressBars(root = document) {
-  root.querySelectorAll('.progress-bar[data-progress]').forEach(bar => {
-    const value = bar.dataset.progress || '0%';
-    bar.style.width = value.endsWith('%') ? value : `${value}%`;
-  });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  initContactForm();
-  document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', event => {
-    if (event.target === modal) closeModal(modal.id);
-  }));
-  document.querySelectorAll('.close-modal').forEach(button => button.addEventListener('click', () => closeModal(button.closest('.modal')?.id)));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') document.querySelectorAll('.modal.active').forEach(modal => closeModal(modal.id));
-  });
-  document.querySelectorAll('.carousel').forEach(el => new TestimonialCarousel(el));
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { animateProgressBars(entry.target); observer.unobserve(entry.target); }
-    }), { threshold: .1 });
-    document.querySelectorAll('.skills-section, [data-progress]').forEach(el => observer.observe(el));
-  } else animateProgressBars();
-});
-
-window.openModal = openModal;
-window.closeModal = closeModal;
-window.TestimonialCarousel = TestimonialCarousel;
+  const boot = () => { initContactForm(); initLightbox(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
