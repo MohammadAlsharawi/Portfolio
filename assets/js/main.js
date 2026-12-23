@@ -414,39 +414,17 @@
     menu.addEventListener('pointercancel', end);
   }
 
-  /* ---------- services: expandable editorial index ---------------------- */
-  const svcx = $('[data-svcx]');
-  if (svcx) {
-    const rows = $$('.sx', svcx);
-    const openRow = (row, scroll) => {
-      rows.forEach(r => {
-        const on = r === row;
-        r.classList.toggle('is-open', on);
-        $('.sx__btn', r).setAttribute('aria-expanded', String(on));
-      });
-      if (scroll) setTimeout(() => {
-        const top = row.getBoundingClientRect().top;
-        if (top < 90 || top > innerHeight * .55) window.scrollTo({ top: scrollY + top - 90, behavior: reduce ? 'auto' : 'smooth' });
-      }, 500);
-    };
-    rows.forEach(r => {
-      const btn = $('.sx__btn', r);
-      btn.addEventListener('click', () => {
-        if (r.classList.contains('is-open')) { r.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
-        else openRow(r, true);
-      });
-      btn.addEventListener('keydown', e => {
-        const i = rows.indexOf(r);
-        const go = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? rows.length - 1 : -1;
-        if (go >= 0 && go < rows.length) { e.preventDefault(); $('.sx__btn', rows[go]).focus(); }
-      });
+  /* ---------- services: card glow follows the pointer --------------------- */
+  const svcg = $('[data-svcg]');
+  if (svcg && !reduce) {
+    svcg.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      const card = e.target.closest('.sc');
+      if (!card) return;
+      const b = card.getBoundingClientRect();
+      card.style.setProperty('--px', (e.clientX - b.left) + 'px');
+      card.style.setProperty('--py', (e.clientY - b.top) + 'px');
     });
-    const fromHash = () => {
-      const row = location.hash && rows.find(r => '#' + r.id === location.hash);
-      openRow(row || rows[0], !!row);
-    };
-    fromHash();
-    window.addEventListener('hashchange', fromHash);
   }
 
   /* ---------- page transitions (curtain) -------------------------------- */

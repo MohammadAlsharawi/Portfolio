@@ -761,8 +761,14 @@ SVC_CATS = [
          link=("skills.html", "svc-api-link", "See the backend skills")),
 ]
 
+# Layout: the systems-level services lead (large), the rest follow, the restaurant offer closes as a wide band.
+_SIZE = {"erp": "md", "ai": "lg", "custom": "sm", "api": "sm", "web": "sm", "menu": "wide"}
+SVC_CATS = sorted(SVC_CATS, key=lambda c: list(_SIZE).index(c["motif"]))
+for _c in SVC_CATS:
+    _c["size"] = _SIZE[_c["motif"]]
+
 # One minimal line icon per service (24px grid, 1.5 stroke, currentColor). Inline SVG, no raster images.
-_I = '<svg class="sx__svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+_I = '<svg class="sc__svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
 SVC_ICON = {
  "web": _I + '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 3 2.8 15 0 18"/><path d="M12 3c-2.8 3-2.8 15 0 18"/></svg>',
  "custom": _I + '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M10 12.5 8 14.5l2 2"/><path d="m14 12.5 2 2-2 2"/></svg>',
@@ -795,30 +801,24 @@ def build_services():
         link = ""
         if c["link"]:
             href, lk, lt = c["link"]
-            link = f'\n            <a class="sx__link" href="{href}"><span {L(lk)}>{lt}</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></a>'
+            link = f'\n            <a class="sc__link" href="{href}"><span {L(lk)}>{lt}</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></a>'
         rows += f"""
-        <li class="sx sx--{m}" id="{m}" style="--i:{i}">
-          <h2 class="sx__h">
-            <button class="sx__btn" type="button" id="sx-{m}-b" aria-expanded="false" aria-controls="sx-{m}-p">
-              <span class="sx__n mono">{i + 1:02d}</span>
-              <span class="sx__ic">{SVC_ICON[m]}</span>
-              <span class="sx__t" {L(c["k"] + "-t")}>{c["t"]}</span>
-              <span class="sx__i" aria-hidden="true"><i></i><i></i></span>
-            </button>
-          </h2>
-          <div class="sx__panel" id="sx-{m}-p" role="region" aria-labelledby="sx-{m}-b">
-            <div class="sx__in">
-              <div class="sx__txt">
-                <p class="sx__d" {L(c["k"] + "-d")}>{c["d"]}</p>
-              </div>
-              <div class="sx__side">
-                <ul class="sx__list">
-{bl}
-                </ul>{link}
-              </div>
+        <article class="sc sc--{c["size"]}" id="{m}" data-r data-d="{(i % 3) * 90}">
+          <div class="sc__main">
+            <div class="sc__top">
+              <span class="sc__ic">{SVC_ICON[m]}</span>
+              <span class="sc__rule" aria-hidden="true"></span>
+              <span class="sc__n mono">{i + 1:02d}</span>
             </div>
+            <h2 class="sc__t" {L(c["k"] + "-t")}>{c["t"]}</h2>
+            <p class="sc__d" {L(c["k"] + "-d")}>{c["d"]}</p>
           </div>
-        </li>"""
+          <div class="sc__side">
+            <ul class="sc__list">
+{bl}
+            </ul>{link}
+          </div>
+        </article>"""
     core = "\n".join(
         f"""        <div class="service" data-r>
           <span class="service__n">{i + 1:02d}</span>
@@ -831,10 +831,10 @@ def build_services():
         <p class="lede" data-r {L('svc-lede')}>From a personal website to a complete business system: I design and build the whole product, the interface, the backend, the data and the intelligence behind it.</p>
       </div>
     </section>
-    <section class="svcx" data-svcx aria-label="Services">
+    <section class="svcx" aria-label="Services">
       <div class="wrap">
-        <ol class="svcx__list">{rows}
-        </ol>
+        <div class="svcg" data-svcg>{rows}
+        </div>
       </div>
     </section>
     <section class="section">
