@@ -181,6 +181,7 @@ def footer(scripts=""):
 
 
 TL_SCRIPT = '  <script src="assets/js/timeline.js" defer></script>\n'
+SVC_SCRIPT = '  <script src="assets/js/services.js" defer></script>\n'
 COMP_SCRIPT = '  <script src="assets/js/components.js" defer></script>\n'
 
 
@@ -761,11 +762,12 @@ SVC_CATS = [
          link=("skills.html", "svc-api-link", "See the backend skills")),
 ]
 
-# Layout: the systems-level services lead (large), the rest follow, the restaurant offer closes as a wide band.
-_SIZE = {"erp": "md", "ai": "lg", "custom": "sm", "api": "sm", "web": "sm", "menu": "wide"}
-SVC_CATS = sorted(SVC_CATS, key=lambda c: list(_SIZE).index(c["motif"]))
+# The route: presence -> products -> the engine -> operations -> intelligence (the destination).
+# side: which side of the spine the card sits on ("a" = inline-start, "b" = inline-end); w = card width in % of its half.
+_ROUTE = {"web": ("a", 94), "custom": ("b", 100), "menu": ("a", 90), "api": ("b", 100), "erp": ("a", 96), "ai": ("end", 100)}
+SVC_CATS = sorted(SVC_CATS, key=lambda c: list(_ROUTE).index(c["motif"]))
 for _c in SVC_CATS:
-    _c["size"] = _SIZE[_c["motif"]]
+    _c["side"], _c["w"] = _ROUTE[_c["motif"]]
 
 # One minimal line icon per service (24px grid, 1.5 stroke, currentColor). Inline SVG, no raster images.
 _I = '<svg class="sc__svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
@@ -797,28 +799,25 @@ def build_services():
     rows = ""
     for i, c in enumerate(SVC_CATS):
         m = c["motif"]
-        bl = "\n".join(f'              <li {L(f"{c["k"]}-b{j + 1}")}>{t}</li>' for j, t in enumerate(c["b"]))
+        bl = "\n".join(f'                  <li {L(f"{c["k"]}-b{j + 1}")}>{t}</li>' for j, t in enumerate(c["b"]))
         link = ""
         if c["link"]:
             href, lk, lt = c["link"]
-            link = f'\n            <a class="sc__link" href="{href}"><span {L(lk)}>{lt}</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></a>'
+            link = f'\n              <a class="rc__link" href="{href}"><span {L(lk)}>{lt}</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></a>'
         rows += f"""
-        <article class="sc sc--{c["size"]}" id="{m}" data-r data-d="{(i % 3) * 90}">
-          <div class="sc__main">
-            <div class="sc__top">
-              <span class="sc__ic">{SVC_ICON[m]}</span>
-              <span class="sc__rule" aria-hidden="true"></span>
-              <span class="sc__n mono">{i + 1:02d}</span>
-            </div>
-            <h2 class="sc__t" {L(c["k"] + "-t")}>{c["t"]}</h2>
-            <p class="sc__d" {L(c["k"] + "-d")}>{c["d"]}</p>
-          </div>
-          <div class="sc__side">
-            <ul class="sc__list">
+        <li class="rt rt--{c["side"]}" id="{m}" style="--w:{c["w"]}%">
+          <span class="rt__node" aria-hidden="true">{SVC_ICON[m]}</span>
+          <article class="rc">
+            <p class="rc__n mono" dir="ltr" aria-hidden="true">{i + 1:02d} <span>/ {len(SVC_CATS):02d}</span></p>
+            <h2 class="rc__t" {L(c["k"] + "-t")}>{c["t"]}</h2>
+            <p class="rc__d" {L(c["k"] + "-d")}>{c["d"]}</p>
+            <div class="rc__side">
+              <ul class="rc__list">
 {bl}
-            </ul>{link}
-          </div>
-        </article>"""
+              </ul>{link}
+            </div>
+          </article>
+        </li>"""
     core = "\n".join(
         f"""        <div class="service" data-r>
           <span class="service__n">{i + 1:02d}</span>
@@ -833,7 +832,10 @@ def build_services():
     </section>
     <section class="svcx" aria-label="Services">
       <div class="wrap">
-        <div class="svcg" data-svcg>{rows}
+        <div class="route" data-route>
+          <div class="route__spine" aria-hidden="true"><i class="route__fill"></i></div>
+          <ol class="route__list">{rows}
+          </ol>
         </div>
       </div>
     </section>
@@ -848,7 +850,7 @@ def build_services():
       </div>
     </section>
 """
-    out += next_chapter("services") + footer()
+    out += next_chapter("services") + footer(SVC_SCRIPT)
     emit("services", out)
 
 

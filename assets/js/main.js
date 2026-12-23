@@ -414,19 +414,6 @@
     menu.addEventListener('pointercancel', end);
   }
 
-  /* ---------- services: card glow follows the pointer --------------------- */
-  const svcg = $('[data-svcg]');
-  if (svcg && !reduce) {
-    svcg.addEventListener('pointermove', e => {
-      if (e.pointerType === 'touch') return;
-      const card = e.target.closest('.sc');
-      if (!card) return;
-      const b = card.getBoundingClientRect();
-      card.style.setProperty('--px', (e.clientX - b.left) + 'px');
-      card.style.setProperty('--py', (e.clientY - b.top) + 'px');
-    });
-  }
-
   /* ---------- page transitions (curtain) -------------------------------- */
   const curtain = $('.curtain');
   const curtainTitle = $('.curtain__title');
