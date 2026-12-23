@@ -346,28 +346,112 @@
     });
   }
 
-  /* ---------- full-screen menu ------------------------------------------ */
+  /* ---------- side menu (drawer) ---------------------------------------- */
   const menu = $('#menu');
   const menuBtn = $('.menu-btn');
-  const lockables = () => $$('main, .footer, .skip-link');
+  const scrim = $('.drawer-scrim');
+  const lockables = () => $$('main, .footer, .skip-link, .nav, .progress');
+  const ghost = menu && $('.menu__ghost', menu);
+  const menuLinks = menu ? $$('.menu__link', menu) : [];
+  let settle = 0;
+  const showGhost = (el) => { if (ghost) ghost.textContent = (el && el.dataset.n) || ''; };
+  const currentLink = () => menuLinks.find(l => l.getAttribute('aria-current') === 'page') || menuLinks[0];
   function setMenu(open) {
     if (!menu || !menuBtn) return;
-    if (open) {
-      const r = menuBtn.getBoundingClientRect();
-      menu.style.setProperty('--mx', (r.left + r.width / 2) + 'px');
-      menu.style.setProperty('--my', (r.top + r.height / 2) + 'px');
-    }
     menu.classList.toggle('is-open', open);
+    if (scrim) scrim.classList.toggle('is-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('is-locked', open);
+    clearTimeout(settle);
+    menu.classList.remove('is-drag');
+    menu.style.transform = '';
+    if (open) {
+      showGhost(currentLink());
+      settle = setTimeout(() => menu.classList.add('is-settled'), 1100);
+    } else menu.classList.remove('is-settled');
     lockables().forEach(el => (open ? el.setAttribute('inert', '') : el.removeAttribute('inert')));
-    if (open) { const first = $('.menu__link', menu); first && setTimeout(() => first.focus({ preventScroll: true }), 120); }
+    if (open) setTimeout(() => { const t = currentLink(); t && t.focus({ preventScroll: true }); }, 140);
     else menuBtn.focus({ preventScroll: true });
   }
   if (menu && menuBtn) {
     menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false); });
-    window.addEventListener('resize', () => { if (menu.classList.contains('is-open')) request(); });
+    $$('[data-menu-close]').forEach(el => el.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => {
+      if (!menu.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { setMenu(false); return; }
+      if (e.key === 'Tab') {                                   // keep focus inside the drawer
+        const f = $$('a[href], button', menu).filter(x => x.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    menuLinks.forEach(l => {
+      l.addEventListener('mouseenter', () => showGhost(l));
+      l.addEventListener('focus', () => showGhost(l));
+    });
+    $('.menu__list', menu).addEventListener('mouseleave', () => showGhost(currentLink()));
+    // swipe toward the edge to close (touch)
+    let sx = 0, sy = 0, dx = 0, drag = false, decided = false;
+    const sd = () => (document.documentElement.dir === 'rtl' ? -1 : 1);
+    menu.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; sx = e.clientX; sy = e.clientY; dx = 0; drag = true; decided = false; });
+    menu.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const mx = e.clientX - sx, my = e.clientY - sy;
+      if (!decided && (Math.abs(mx) > 8 || Math.abs(my) > 8)) { decided = true; if (Math.abs(my) > Math.abs(mx)) { drag = false; return; } menu.classList.add('is-drag'); }
+      if (!decided) return;
+      dx = Math.max(0, mx * sd());
+      menu.style.transform = `translateX(${dx * sd()}px)`;
+    });
+    const end = () => {
+      if (!drag) return; drag = false;
+      menu.classList.remove('is-drag');
+      if (dx > 90) setMenu(false); else menu.style.transform = '';
+      dx = 0;
+    };
+    menu.addEventListener('pointerup', end);
+    menu.addEventListener('pointercancel', end);
+  }
+
+  /* ---------- services: expandable editorial index ---------------------- */
+  const svcx = $('[data-svcx]');
+  if (svcx) {
+    const rows = $$('.sx', svcx);
+    const openRow = (row, scroll) => {
+      rows.forEach(r => {
+        const on = r === row;
+        r.classList.toggle('is-open', on);
+        $('.sx__btn', r).setAttribute('aria-expanded', String(on));
+      });
+      if (scroll) setTimeout(() => {
+        const top = row.getBoundingClientRect().top;
+        if (top < 90 || top > innerHeight * .55) window.scrollTo({ top: scrollY + top - 90, behavior: reduce ? 'auto' : 'smooth' });
+      }, 500);
+    };
+    rows.forEach(r => {
+      const btn = $('.sx__btn', r);
+      btn.addEventListener('click', () => {
+        if (r.classList.contains('is-open')) { r.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+        else openRow(r, true);
+      });
+      btn.addEventListener('keydown', e => {
+        const i = rows.indexOf(r);
+        const go = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? rows.length - 1 : -1;
+        if (go >= 0 && go < rows.length) { e.preventDefault(); $('.sx__btn', rows[go]).focus(); }
+      });
+      r.addEventListener('pointermove', e => {
+        const b = r.getBoundingClientRect();
+        r.style.setProperty('--px', (e.clientX - b.left) + 'px');
+        r.style.setProperty('--py', (e.clientY - b.top) + 'px');
+      });
+    });
+    const fromHash = () => {
+      const row = location.hash && rows.find(r => '#' + r.id === location.hash);
+      openRow(row || rows[0], !!row);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
   }
 
   /* ---------- page transitions (curtain) -------------------------------- */

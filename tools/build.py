@@ -74,8 +74,8 @@ def nav(active):
         f'        <a class="nav__link" href="{p}.html"{" aria-current=\"page\"" if p == active else ""} {L(k)}>{e}</a>'
         for p, k, e in quick)
     menu = "\n".join(
-        f'        <a class="menu__link" style="--i:{i}" href="{p}.html"{" aria-current=\"page\"" if p == active else ""}>'
-        f'<small>{i + 1:02d}</small><span {L(k)}>{e}</span></a>'
+        f'        <li><a class="menu__link" style="--i:{i}" data-n="{i + 1:02d}" href="{"index" if p == "index" else p}.html"{" aria-current=\"page\"" if p == active else ""}>'
+        f'<small>{i + 1:02d}</small><span class="menu__l" {L(k)}>{e}</span><i class="menu__go" aria-hidden="true">→</i></a></li>'
         for i, (p, k, e) in enumerate(JOURNEY))
     return f"""<body>
   <a class="skip-link" href="#main" {L('skip')}>Skip to content</a>
@@ -107,17 +107,26 @@ def nav(active):
     </div>
   </header>
 
-  <nav class="menu" id="menu" aria-label="Site index">
-    <div class="menu__grid">
-      <div class="menu__list">
-{menu}
-      </div>
+  <div class="drawer-scrim" data-menu-close aria-hidden="true"></div>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <div class="menu__bg" aria-hidden="true"><span class="menu__ghost"></span></div>
+    <div class="menu__head">
+      <p class="menu__label mono" id="menu-title"><span {L('menu-title')}>Index</span></p>
+      <button class="menu__close" type="button" data-menu-close>
+        <span class="menu__close-t mono" {L('menu-close')}>Close</span>
+        <span class="menu__close-x" aria-hidden="true"><i></i><i></i></span>
+      </button>
     </div>
+    <nav class="menu__nav" aria-label="Site index">
+      <ol class="menu__list">
+{menu}
+      </ol>
+    </nav>
     <div class="menu__foot">
       <span class="mono" {L('menu-foot')}>AI Engineer &amp; Backend Developer</span>
       {socials()}
     </div>
-  </nav>
+  </div>
 
   <main id="main" tabindex="-1">
 """
@@ -719,42 +728,47 @@ def build_projects():
 
 
 SVC_CATS = [
-    # key, number, icon, motif, title, summary, bullets[(key, text)], link(href, key, text) or None
-    dict(k="svc-web", motif="web", ic="fas fa-window-maximize", t="Personal & Corporate Websites",
+    dict(k="svc-web", motif="web", t="Personal & Corporate Websites",
          d="A clear, fast and professional digital presence, from a personal portfolio to a full company website, shaped around your industry and your audience.",
-         b=[("Personal portfolios and professional websites"), ("Corporate and business portfolio websites"),
-            ("Company websites and digital presence"), ("Custom websites tailored to your industry")],
+         b=["Personal portfolios and professional websites", "Corporate and business portfolio websites",
+            "Company websites and digital presence", "Custom websites tailored to your industry"],
          link=("about.html", "svc-web-link", "See this portfolio as an example")),
-    dict(k="svc-rest", motif="menu", ic="fas fa-utensils", t="Restaurant Digital Solutions",
-         d="Digital experiences for restaurants and hospitality: menus guests can open from a table, and websites that make a venue easy to find and choose.",
-         b=[("Interactive digital restaurant menus"), ("QR-based menu systems"), ("Restaurant websites"),
-            ("Custom digital experiences for hospitality businesses")], link=None),
-    dict(k="svc-erp", motif="erp", ic="fas fa-diagram-project", t="ERP & Business Management Systems",
-         d="Custom systems that bring daily operations into one place, so teams track, approve and report without spreadsheets and manual hand-offs.",
-         b=[("Custom ERP systems"), ("Business management applications"), ("Administrative dashboards"),
-            ("Workflow automation"), ("Integrated systems for managing business operations")],
-         link=("projects.html", "svc-erp-link", "View the ERP case studies")),
-    dict(k="svc-ai", motif="ai", ic="fas fa-brain", t="AI-Powered Solutions & Intelligent Systems",
-         d="Practical AI added to real products: models connected to your data and your existing systems, built to remove repetitive work and speed up decisions.",
-         b=[("AI-powered web applications"), ("Integration of AI models into existing systems"), ("Intelligent automation solutions"),
-            ("AI-powered assistants and chatbots"), ("Custom solutions using Large Language Models (LLMs)"),
-            ("Smart data processing and AI-driven business workflows"),
-            ("RAG-based applications and knowledge retrieval, where applicable")],
-         link=("skills.html", "svc-ai-link", "See the AI and machine learning skills")),
-    dict(k="svc-app", motif="app", ic="fas fa-code", t="Custom Web Applications & Digital Solutions",
-         d="Tailored software built from your requirements: the application, the backend that powers it, the database behind it and the services it connects to.",
-         b=[("Custom web application development"), ("Backend systems and REST APIs"), ("Database architecture and management"),
-            ("Third-party API integrations"), ("Tailored software solutions based on your business requirements")],
+    dict(k="svc-app", motif="custom", t="Custom Websites & Web Applications",
+         d="Websites and web applications built around your requirements instead of a template: the interface, the logic behind it and the admin tools to run it.",
+         b=["Custom web application development", "Custom websites tailored to different industries and business needs",
+            "Admin panels and dashboards with Laravel and Filament", "Tailored software solutions based on your business requirements"],
          link=("projects.html", "svc-app-link", "Explore the projects")),
+    dict(k="svc-rest", motif="menu", t="Restaurant Digital Menu Systems",
+         d="Digital experiences for restaurants and hospitality: menus guests can open from a table, and websites that make a venue easy to find and choose.",
+         b=["Interactive digital restaurant menus", "QR-based menu systems", "Restaurant websites",
+            "Custom digital experiences for hospitality businesses"], link=None),
+    dict(k="svc-erp", motif="erp", t="ERP & Business Management Systems",
+         d="Custom systems that bring daily operations into one place, so teams track, approve and report without spreadsheets and manual hand-offs.",
+         b=["Custom ERP systems", "Business management applications", "Administrative dashboards",
+            "Workflow automation", "Integrated systems for managing business operations"],
+         link=("projects.html", "svc-erp-link", "View the ERP case studies")),
+    dict(k="svc-ai", motif="ai", t="AI-Powered Applications & Intelligent Solutions",
+         d="Practical AI added to real products: models connected to your data and your existing systems, built to remove repetitive work and speed up decisions.",
+         b=["AI-powered web applications", "Integration of AI models into existing systems", "Intelligent automation solutions",
+            "AI-powered assistants and chatbots", "Custom solutions using Large Language Models (LLMs)",
+            "Smart data processing and AI-driven business workflows",
+            "RAG-based applications and knowledge retrieval, where applicable"],
+         link=("skills.html", "svc-ai-link", "See the AI and machine learning skills")),
+    dict(k="svc-api", motif="api", t="Backend Development & REST APIs",
+         d="The engine under the product: secure, well-structured backends and APIs that your web and mobile apps can rely on, built on a carefully designed database.",
+         b=["Backend systems and REST APIs", "Database architecture and management", "Third-party API integrations",
+            "Authentication and scalable architecture"],
+         link=("skills.html", "svc-api-link", "See the backend skills")),
 ]
 
-# One distinctive drawn motif per category (stroke-drawn when it scrolls into view)
+# Technical "blueprint" diagrams, drawn in SVG (no raster images). Lines trace in when a panel opens.
 SVC_ART = {
  "web": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><rect class="d" x="20" y="20" width="280" height="180" rx="10"/><path class="d" d="M20 52h280"/><circle class="f" cx="38" cy="36" r="4"/><circle class="f" cx="54" cy="36" r="4"/><circle class="f" cx="70" cy="36" r="4"/><path class="d" d="M44 84h120M44 104h84M44 124h104"/><rect class="d" x="188" y="76" width="92" height="64" rx="6"/><path class="d" d="M188 128l26-24 20 18 14-10 32 16"/><path class="d e" d="M44 164h56"/></svg>',
+ "custom": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><rect class="d" x="20" y="20" width="280" height="180" rx="10"/><path class="d" d="M92 20v180M92 56h208"/><path class="d" d="M36 44h40M36 76h40M36 100h28M36 124h34"/><path class="d e" d="M36 76h40"/><rect class="d" x="108" y="72" width="84" height="48" rx="6"/><rect class="d" x="208" y="72" width="76" height="48" rx="6"/><path class="d" d="M108 148v36M132 164v20M156 156v28M180 140v44M204 170v14"/><path class="d" d="M228 190l8-36 14 22 8-12 18 26"/><path class="d e" d="M240 96l22 20 5-12 13 5z"/></svg>',
  "menu": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><rect class="d" x="104" y="14" width="112" height="192" rx="16"/><path class="d" d="M140 26h40"/><path class="d" d="M124 62h72M124 82h52M124 118h72M124 138h44"/><circle class="d e" cx="190" cy="168" r="12"/><path class="d" d="M20 70h44v44H20zM28 78h12v12H28zM44 94h12v12H44z"/><path class="d" d="M64 92h40" stroke-dasharray="3 5"/><path class="d" d="M256 70c0 14 8 20 8 30v38M272 70v68M288 70c0 14-8 20-8 30v38"/><path class="d" d="M240 150h60"/></svg>',
  "erp": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><rect class="d" x="124" y="82" width="72" height="56" rx="8"/><path class="d e" d="M144 110h32"/><rect class="d" x="24" y="24" width="68" height="44" rx="6"/><rect class="d" x="228" y="24" width="68" height="44" rx="6"/><rect class="d" x="24" y="152" width="68" height="44" rx="6"/><rect class="d" x="228" y="152" width="68" height="44" rx="6"/><path class="d" d="M92 46h18l14 36M228 46h-18l-14 36M92 174h18l14-36M228 174h-18l-14-36"/><path class="d" d="M36 56l12-8 10 4 14-10M240 58v-12M252 58v-20M264 58v-26"/></svg>',
  "ai": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><g class="d"><path d="M40 50L130 30M40 50L130 90M40 110L130 30M40 110L130 90M40 110L130 150M40 170L130 90M40 170L130 150M130 30L220 70M130 90L220 70M130 90L220 130M130 150L220 130M130 150L220 70M220 70L290 110M220 130L290 110"/></g><g class="f"><circle cx="40" cy="50" r="7"/><circle cx="40" cy="110" r="7"/><circle cx="40" cy="170" r="7"/><circle cx="130" cy="30" r="7"/><circle cx="130" cy="90" r="7"/><circle cx="130" cy="150" r="7"/><circle cx="220" cy="70" r="7"/><circle cx="220" cy="130" r="7"/></g><circle class="d e" cx="290" cy="110" r="13"/></svg>',
- "app": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><path class="d" d="M20 32h160v78H20zM20 52h160"/><path class="d e" d="M36 82l14 8-14 8M62 98h28"/><path class="d" d="M100 110v26M100 136h60M160 136V110"/><ellipse class="d" cx="240" cy="48" rx="46" ry="14"/><path class="d" d="M194 48v50c0 8 20 14 46 14s46-6 46-14V48M194 74c0 8 20 14 46 14s46-6 46-14"/><path class="d" d="M240 112v34M240 146h-80"/><rect class="d" x="60" y="156" width="100" height="40" rx="6"/><path class="d" d="M76 176h36M124 176h20"/></svg>',
+ "api": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><path class="d" d="M20 32h160v78H20zM20 52h160"/><path class="d e" d="M36 82l14 8-14 8M62 98h28"/><path class="d" d="M100 110v26M100 136h60M160 136V110"/><ellipse class="d" cx="240" cy="48" rx="46" ry="14"/><path class="d" d="M194 48v50c0 8 20 14 46 14s46-6 46-14V48M194 74c0 8 20 14 46 14s46-6 46-14"/><path class="d" d="M240 112v34M240 146h-80"/><rect class="d" x="60" y="156" width="100" height="40" rx="6"/><path class="d" d="M76 176h36M124 176h20"/></svg>',
 }
 
 CORE = [
@@ -772,32 +786,39 @@ def build_services():
                "Websites, restaurant menus, ERP systems, AI solutions and custom web applications from Mohammad Alsharawi.")
     out += nav("services")
     out += hero("08", "nav-services", "Services", "Professional <em>services</em>", "services-title", "services-hero-desc",
-                "From personal and corporate websites to ERP systems, AI solutions and custom web applications.")
-    # index of the five categories
-    idx = "\n".join(
-        f'          <li><a href="#{c["motif"]}"><span class="mono">{i + 1:02d}</span><span {L(c["k"] + "-t")}>{c["t"]}</span></a></li>'
-        for i, c in enumerate(SVC_CATS))
-    blocks = ""
+                "High-quality AI and backend development services for your business.")
+    rows = ""
     for i, c in enumerate(SVC_CATS):
+        m = c["motif"]
         bl = "\n".join(f'              <li {L(f"{c["k"]}-b{j + 1}")}>{t}</li>' for j, t in enumerate(c["b"]))
         link = ""
         if c["link"]:
             href, lk, lt = c["link"]
-            link = f'\n            <a class="svc__link" href="{href}"><span {L(lk)}>{lt}</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></a>'
-        blocks += f"""
-      <article class="svc svc--{c["motif"]}" id="{c["motif"]}">
-        <div class="wrap svc__grid">
-          <div class="svc__art" data-r="fade">{SVC_ART[c["motif"]]}</div>
-          <div class="svc__body" data-r>
-            <span class="svc__n mono">{i + 1:02d} / 05</span>
-            <h2 class="svc__t"><i class="{c["ic"]}" aria-hidden="true"></i><span {L(c["k"] + "-t")}>{c["t"]}</span></h2>
-            <p class="svc__d" {L(c["k"] + "-d")}>{c["d"]}</p>
-            <ul class="svc__list">
+            link = f'\n            <a class="sx__link" href="{href}"><span {L(lk)}>{lt}</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></a>'
+        rows += f"""
+        <li class="sx sx--{m}" id="{m}" style="--i:{i}">
+          <h2 class="sx__h">
+            <button class="sx__btn" type="button" id="sx-{m}-b" aria-expanded="false" aria-controls="sx-{m}-p">
+              <span class="sx__n mono">{i + 1:02d}</span>
+              <span class="sx__t" {L(c["k"] + "-t")}>{c["t"]}</span>
+              <span class="sx__i" aria-hidden="true"><i></i><i></i></span>
+            </button>
+          </h2>
+          <div class="sx__panel" id="sx-{m}-p" role="region" aria-labelledby="sx-{m}-b">
+            <div class="sx__in">
+              <div class="sx__txt">
+                <p class="sx__d" {L(c["k"] + "-d")}>{c["d"]}</p>
+                <ul class="sx__list">
 {bl}
-            </ul>{link}
+                </ul>{link}
+              </div>
+              <figure class="sx__fig" aria-hidden="true">
+                {SVC_ART[m]}
+                <figcaption class="mono">{i + 1:02d} / {len(SVC_CATS):02d}</figcaption>
+              </figure>
+            </div>
           </div>
-        </div>
-      </article>"""
+        </li>"""
     core = "\n".join(
         f"""        <div class="service" data-r>
           <span class="service__n">{i + 1:02d}</span>
@@ -808,13 +829,14 @@ def build_services():
     <section class="section svc-intro">
       <div class="wrap">
         <p class="lede" data-r {L('svc-lede')}>From a personal website to a complete business system: I design and build the whole product, the interface, the backend, the data and the intelligence behind it.</p>
-        <ol class="svc-index" data-r aria-label="Service categories">
-{idx}
+      </div>
+    </section>
+    <section class="svcx" data-svcx aria-label="Services">
+      <div class="wrap">
+        <ol class="svcx__list">{rows}
         </ol>
       </div>
     </section>
-    <div class="svc-list">{blocks}
-    </div>
     <section class="section">
       <div class="wrap">
         <h2 class="display display--md" data-r {L('svc-core-title')}>Core engineering capabilities</h2>

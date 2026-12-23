@@ -72,21 +72,30 @@
     </div>
   </header>
 
-  <nav class="menu" id="menu" aria-label="Site index">
-    <div class="menu__grid">
-      <div class="menu__list">
-        <a class="menu__link" style="--i:0" href="index.html"><small>01</small><span>Home</span></a>
-        <a class="menu__link" style="--i:1" href="about.html"><small>02</small><span>About</span></a>
-        <a class="menu__link" style="--i:2" href="experience.html"><small>03</small><span>Experience</span></a>
-        <a class="menu__link" style="--i:3" href="education.html"><small>04</small><span>Education</span></a>
-        <a class="menu__link" style="--i:4" href="certifications.html"><small>05</small><span>Certifications</span></a>
-        <a class="menu__link" style="--i:5" href="skills.html"><small>06</small><span>Skills</span></a>
-        <a class="menu__link" style="--i:6" href="projects.html"><small>07</small><span>Projects</span></a>
-        <a class="menu__link" style="--i:7" href="services.html"><small>08</small><span>Services</span></a>
-        <a class="menu__link" style="--i:8" href="volunteers.html"><small>09</small><span>Volunteering</span></a>
-        <a class="menu__link" style="--i:9" href="contact.html" aria-current="page"><small>10</small><span>Contact</span></a>
-      </div>
+  <div class="drawer-scrim" data-menu-close aria-hidden="true"></div>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <div class="menu__bg" aria-hidden="true"><span class="menu__ghost"></span></div>
+    <div class="menu__head">
+      <p class="menu__label mono" id="menu-title"><span>Index</span></p>
+      <button class="menu__close" type="button" data-menu-close>
+        <span class="menu__close-t mono">Close</span>
+        <span class="menu__close-x" aria-hidden="true"><i></i><i></i></span>
+      </button>
     </div>
+    <nav class="menu__nav" aria-label="Site index">
+      <ol class="menu__list">
+        <li><a class="menu__link" style="--i:0" data-n="01" href="index.html"><small>01</small><span class="menu__l">Home</span><i class="menu__go" aria-hidden="true">→</i></a></li>
+        <li><a class="menu__link" style="--i:1" data-n="02" href="about.html"><small>02</small><span class="menu__l">About</span><i class="menu__go" aria-hidden="true">→</i></a></li>
+        <li><a class="menu__link" style="--i:2" data-n="03" href="experience.html"><small>03</small><span class="menu__l">Experience</span><i class="menu__go" aria-hidden="true">→</i></a></li>
+        <li><a class="menu__link" style="--i:3" data-n="04" href="education.html"><small>04</small><span class="menu__l">Education</span><i class="menu__go" aria-hidden="true">→</i></a></li>
+        <li><a class="menu__link" style="--i:4" data-n="05" href="certifications.html"><small>05</small><span class="menu__l">Certifications</span><i class="menu__go" aria-hidden="true">→</i></a></li>
+        <li><a class="menu__link" style="--i:5" data-n="06" href="skills.html"><small>06</small><span class="menu__l">Skills</span><i class="menu__go" aria-hidden="true">→</i></a></li>
+        <li><a class="menu__link" style="--i:6" data-n="07" href="projects.html"><small>07</small><span class="menu__l">Projects</span><i class="menu__go" aria-hidden="true">→</i></a></li>
+        <li><a class="menu__link" style="--i:7" data-n="08" href="services.html"><small>08</small><span class="menu__l">Services</span><i class="menu__go" aria-hidden="true">→</i></a></li>
+        <li><a class="menu__link" style="--i:8" data-n="09" href="volunteers.html"><small>09</small><span class="menu__l">Volunteering</span><i class="menu__go" aria-hidden="true">→</i></a></li>
+        <li><a class="menu__link" style="--i:9" data-n="10" href="contact.html" aria-current="page"><small>10</small><span class="menu__l">Contact</span><i class="menu__go" aria-hidden="true">→</i></a></li>
+      </ol>
+    </nav>
     <div class="menu__foot">
       <span class="mono">AI Engineer &amp; Backend Developer</span>
       <div class="socials">
@@ -97,7 +106,7 @@
         <a class="social" href="https://www.linkedin.com/in/mohammad-alsharawi?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
       </div>
     </div>
-  </nav>
+  </div>
 
   <main id="main" tabindex="-1">
 
