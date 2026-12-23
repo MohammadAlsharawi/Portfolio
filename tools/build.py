@@ -761,14 +761,15 @@ SVC_CATS = [
          link=("skills.html", "svc-api-link", "See the backend skills")),
 ]
 
-# Technical "blueprint" diagrams, drawn in SVG (no raster images). Lines trace in when a panel opens.
-SVC_ART = {
- "web": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><rect class="d" x="20" y="20" width="280" height="180" rx="10"/><path class="d" d="M20 52h280"/><circle class="f" cx="38" cy="36" r="4"/><circle class="f" cx="54" cy="36" r="4"/><circle class="f" cx="70" cy="36" r="4"/><path class="d" d="M44 84h120M44 104h84M44 124h104"/><rect class="d" x="188" y="76" width="92" height="64" rx="6"/><path class="d" d="M188 128l26-24 20 18 14-10 32 16"/><path class="d e" d="M44 164h56"/></svg>',
- "custom": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><rect class="d" x="20" y="20" width="280" height="180" rx="10"/><path class="d" d="M92 20v180M92 56h208"/><path class="d" d="M36 44h40M36 76h40M36 100h28M36 124h34"/><path class="d e" d="M36 76h40"/><rect class="d" x="108" y="72" width="84" height="48" rx="6"/><rect class="d" x="208" y="72" width="76" height="48" rx="6"/><path class="d" d="M108 148v36M132 164v20M156 156v28M180 140v44M204 170v14"/><path class="d" d="M228 190l8-36 14 22 8-12 18 26"/><path class="d e" d="M240 96l22 20 5-12 13 5z"/></svg>',
- "menu": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><rect class="d" x="104" y="14" width="112" height="192" rx="16"/><path class="d" d="M140 26h40"/><path class="d" d="M124 62h72M124 82h52M124 118h72M124 138h44"/><circle class="d e" cx="190" cy="168" r="12"/><path class="d" d="M20 70h44v44H20zM28 78h12v12H28zM44 94h12v12H44z"/><path class="d" d="M64 92h40" stroke-dasharray="3 5"/><path class="d" d="M256 70c0 14 8 20 8 30v38M272 70v68M288 70c0 14-8 20-8 30v38"/><path class="d" d="M240 150h60"/></svg>',
- "erp": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><rect class="d" x="124" y="82" width="72" height="56" rx="8"/><path class="d e" d="M144 110h32"/><rect class="d" x="24" y="24" width="68" height="44" rx="6"/><rect class="d" x="228" y="24" width="68" height="44" rx="6"/><rect class="d" x="24" y="152" width="68" height="44" rx="6"/><rect class="d" x="228" y="152" width="68" height="44" rx="6"/><path class="d" d="M92 46h18l14 36M228 46h-18l-14 36M92 174h18l14-36M228 174h-18l-14-36"/><path class="d" d="M36 56l12-8 10 4 14-10M240 58v-12M252 58v-20M264 58v-26"/></svg>',
- "ai": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><g class="d"><path d="M40 50L130 30M40 50L130 90M40 110L130 30M40 110L130 90M40 110L130 150M40 170L130 90M40 170L130 150M130 30L220 70M130 90L220 70M130 90L220 130M130 150L220 130M130 150L220 70M220 70L290 110M220 130L290 110"/></g><g class="f"><circle cx="40" cy="50" r="7"/><circle cx="40" cy="110" r="7"/><circle cx="40" cy="170" r="7"/><circle cx="130" cy="30" r="7"/><circle cx="130" cy="90" r="7"/><circle cx="130" cy="150" r="7"/><circle cx="220" cy="70" r="7"/><circle cx="220" cy="130" r="7"/></g><circle class="d e" cx="290" cy="110" r="13"/></svg>',
- "api": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><path class="d" d="M20 32h160v78H20zM20 52h160"/><path class="d e" d="M36 82l14 8-14 8M62 98h28"/><path class="d" d="M100 110v26M100 136h60M160 136V110"/><ellipse class="d" cx="240" cy="48" rx="46" ry="14"/><path class="d" d="M194 48v50c0 8 20 14 46 14s46-6 46-14V48M194 74c0 8 20 14 46 14s46-6 46-14"/><path class="d" d="M240 112v34M240 146h-80"/><rect class="d" x="60" y="156" width="100" height="40" rx="6"/><path class="d" d="M76 176h36M124 176h20"/></svg>',
+# One minimal line icon per service (24px grid, 1.5 stroke, currentColor). Inline SVG, no raster images.
+_I = '<svg class="sx__svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+SVC_ICON = {
+ "web": _I + '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 3 2.8 15 0 18"/><path d="M12 3c-2.8 3-2.8 15 0 18"/></svg>',
+ "custom": _I + '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M10 12.5 8 14.5l2 2"/><path d="m14 12.5 2 2-2 2"/></svg>',
+ "menu": _I + '<path d="M6 3v6a3 3 0 0 0 6 0V3"/><path d="M9 3v18"/><path d="M17 21V3c-2 1.5-3 4-3 7s1 4 3 4"/></svg>',
+ "erp": _I + '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg>',
+ "ai": _I + '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="3.8" r="1.2"/><path d="M2 14h2M20 14h2"/><path d="M9 14v1.5M15 14v1.5"/></svg>',
+ "api": _I + '<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/><path d="M11 6.5h6M11 17.5h6"/></svg>',
 }
 
 CORE = [
@@ -800,6 +801,7 @@ def build_services():
           <h2 class="sx__h">
             <button class="sx__btn" type="button" id="sx-{m}-b" aria-expanded="false" aria-controls="sx-{m}-p">
               <span class="sx__n mono">{i + 1:02d}</span>
+              <span class="sx__ic">{SVC_ICON[m]}</span>
               <span class="sx__t" {L(c["k"] + "-t")}>{c["t"]}</span>
               <span class="sx__i" aria-hidden="true"><i></i><i></i></span>
             </button>
@@ -808,14 +810,12 @@ def build_services():
             <div class="sx__in">
               <div class="sx__txt">
                 <p class="sx__d" {L(c["k"] + "-d")}>{c["d"]}</p>
+              </div>
+              <div class="sx__side">
                 <ul class="sx__list">
 {bl}
                 </ul>{link}
               </div>
-              <figure class="sx__fig" aria-hidden="true">
-                {SVC_ART[m]}
-                <figcaption class="mono">{i + 1:02d} / {len(SVC_CATS):02d}</figcaption>
-              </figure>
             </div>
           </div>
         </li>"""

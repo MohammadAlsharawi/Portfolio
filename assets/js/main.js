@@ -440,11 +440,6 @@
         const go = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? rows.length - 1 : -1;
         if (go >= 0 && go < rows.length) { e.preventDefault(); $('.sx__btn', rows[go]).focus(); }
       });
-      r.addEventListener('pointermove', e => {
-        const b = r.getBoundingClientRect();
-        r.style.setProperty('--px', (e.clientX - b.left) + 'px');
-        r.style.setProperty('--py', (e.clientY - b.top) + 'px');
-      });
     });
     const fromHash = () => {
       const row = location.hash && rows.find(r => '#' + r.id === location.hash);
