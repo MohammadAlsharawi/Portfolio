@@ -1264,6 +1264,18 @@ def finalize(page, lang):
     return make_head(page, lang) + body
 
 
+
+def bust(html_text):
+    """Version local CSS/JS URLs (?v=<content hash>) so browsers and CDNs never serve a stale stylesheet or script
+    against newer HTML. The hash changes only when the file changes."""
+    import hashlib
+    def sub(m):
+        f = ROOT / m.group(1)
+        v = hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else "0"
+        return f'{m.group(0)[:-1]}?v={v}"'
+    return re.sub(r'(?<=["/])(assets/(?:css|js)/[\w.-]+\.(?:css|js))"', lambda m: sub(m), html_text)
+
+
 def lastmod(rel):
     f = ROOT / rel
     try:
@@ -1334,7 +1346,7 @@ def build_404():
   <link rel="stylesheet" href="{FA}" integrity="{FA_SRI}" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
 </head>
 """
-    (ROOT / "404.html").write_text(head404 + body, encoding="utf-8")
+    (ROOT / "404.html").write_text(bust(head404 + body), encoding="utf-8")
 
 
 PORTRAIT_HERO = PORTRAIT_ABOUT = ""
@@ -1350,8 +1362,8 @@ if __name__ == "__main__":
         fn()
     (ROOT / "ar").mkdir(exist_ok=True)
     for p, _, _ in JOURNEY:
-        (ROOT / ("index.html" if p == "index" else f"{p}.html")).write_text(finalize(p, "en"), encoding="utf-8")
-        (ROOT / "ar" / ("index.html" if p == "index" else f"{p}.html")).write_text(finalize(p, "ar"), encoding="utf-8")
+        (ROOT / ("index.html" if p == "index" else f"{p}.html")).write_text(bust(finalize(p, "en")), encoding="utf-8")
+        (ROOT / "ar" / ("index.html" if p == "index" else f"{p}.html")).write_text(bust(finalize(p, "ar")), encoding="utf-8")
     build_404()
     write_sitemap()
     missing = sorted(k for k in KEYS if k not in AR)
