@@ -262,7 +262,7 @@ def build_index():
         ("certifications", "nav-certifications", "Certifications", "certs-hero-desc", "Professional certifications validating my technical expertise."),
         ("skills", "nav-skills", "Skills", "skills-hero-desc", "Comprehensive technical expertise across AI, backend, DevOps, security, and more."),
         ("projects", "nav-projects", "Projects", "projects-hero-desc", "Selected work, presented as engineering case studies."),
-        ("services", "nav-services", "Services", "services-hero-desc", "High-quality AI and backend development services for your business."),
+        ("services", "nav-services", "Services", "services-hero-desc", "From personal and corporate websites to ERP systems, AI solutions and custom web applications."),
         ("volunteers", "nav-Volunteering", "Volunteering", "vol-hero-desc", "My volunteering journey and leadership experience."),
         ("contact", "nav-contact", "Contact", "contact-hero-desc", "Feel free to contact me anytime."),
     ]
@@ -718,30 +718,108 @@ def build_projects():
     emit("projects", out)
 
 
+SVC_CATS = [
+    # key, number, icon, motif, title, summary, bullets[(key, text)], link(href, key, text) or None
+    dict(k="svc-web", motif="web", ic="fas fa-window-maximize", t="Personal & Corporate Websites",
+         d="A clear, fast and professional digital presence, from a personal portfolio to a full company website, shaped around your industry and your audience.",
+         b=[("Personal portfolios and professional websites"), ("Corporate and business portfolio websites"),
+            ("Company websites and digital presence"), ("Custom websites tailored to your industry")],
+         link=("about.html", "svc-web-link", "See this portfolio as an example")),
+    dict(k="svc-rest", motif="menu", ic="fas fa-utensils", t="Restaurant Digital Solutions",
+         d="Digital experiences for restaurants and hospitality: menus guests can open from a table, and websites that make a venue easy to find and choose.",
+         b=[("Interactive digital restaurant menus"), ("QR-based menu systems"), ("Restaurant websites"),
+            ("Custom digital experiences for hospitality businesses")], link=None),
+    dict(k="svc-erp", motif="erp", ic="fas fa-diagram-project", t="ERP & Business Management Systems",
+         d="Custom systems that bring daily operations into one place, so teams track, approve and report without spreadsheets and manual hand-offs.",
+         b=[("Custom ERP systems"), ("Business management applications"), ("Administrative dashboards"),
+            ("Workflow automation"), ("Integrated systems for managing business operations")],
+         link=("projects.html", "svc-erp-link", "View the ERP case studies")),
+    dict(k="svc-ai", motif="ai", ic="fas fa-brain", t="AI-Powered Solutions & Intelligent Systems",
+         d="Practical AI added to real products: models connected to your data and your existing systems, built to remove repetitive work and speed up decisions.",
+         b=[("AI-powered web applications"), ("Integration of AI models into existing systems"), ("Intelligent automation solutions"),
+            ("AI-powered assistants and chatbots"), ("Custom solutions using Large Language Models (LLMs)"),
+            ("Smart data processing and AI-driven business workflows"),
+            ("RAG-based applications and knowledge retrieval, where applicable")],
+         link=("skills.html", "svc-ai-link", "See the AI and machine learning skills")),
+    dict(k="svc-app", motif="app", ic="fas fa-code", t="Custom Web Applications & Digital Solutions",
+         d="Tailored software built from your requirements: the application, the backend that powers it, the database behind it and the services it connects to.",
+         b=[("Custom web application development"), ("Backend systems and REST APIs"), ("Database architecture and management"),
+            ("Third-party API integrations"), ("Tailored software solutions based on your business requirements")],
+         link=("projects.html", "svc-app-link", "Explore the projects")),
+]
+
+# One distinctive drawn motif per category (stroke-drawn when it scrolls into view)
+SVC_ART = {
+ "web": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><rect class="d" x="20" y="20" width="280" height="180" rx="10"/><path class="d" d="M20 52h280"/><circle class="f" cx="38" cy="36" r="4"/><circle class="f" cx="54" cy="36" r="4"/><circle class="f" cx="70" cy="36" r="4"/><path class="d" d="M44 84h120M44 104h84M44 124h104"/><rect class="d" x="188" y="76" width="92" height="64" rx="6"/><path class="d" d="M188 128l26-24 20 18 14-10 32 16"/><path class="d e" d="M44 164h56"/></svg>',
+ "menu": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><rect class="d" x="104" y="14" width="112" height="192" rx="16"/><path class="d" d="M140 26h40"/><path class="d" d="M124 62h72M124 82h52M124 118h72M124 138h44"/><circle class="d e" cx="190" cy="168" r="12"/><path class="d" d="M20 70h44v44H20zM28 78h12v12H28zM44 94h12v12H44z"/><path class="d" d="M64 92h40" stroke-dasharray="3 5"/><path class="d" d="M256 70c0 14 8 20 8 30v38M272 70v68M288 70c0 14-8 20-8 30v38"/><path class="d" d="M240 150h60"/></svg>',
+ "erp": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><rect class="d" x="124" y="82" width="72" height="56" rx="8"/><path class="d e" d="M144 110h32"/><rect class="d" x="24" y="24" width="68" height="44" rx="6"/><rect class="d" x="228" y="24" width="68" height="44" rx="6"/><rect class="d" x="24" y="152" width="68" height="44" rx="6"/><rect class="d" x="228" y="152" width="68" height="44" rx="6"/><path class="d" d="M92 46h18l14 36M228 46h-18l-14 36M92 174h18l14-36M228 174h-18l-14-36"/><path class="d" d="M36 56l12-8 10 4 14-10M240 58v-12M252 58v-20M264 58v-26"/></svg>',
+ "ai": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><g class="d"><path d="M40 50L130 30M40 50L130 90M40 110L130 30M40 110L130 90M40 110L130 150M40 170L130 90M40 170L130 150M130 30L220 70M130 90L220 70M130 90L220 130M130 150L220 130M130 150L220 70M220 70L290 110M220 130L290 110"/></g><g class="f"><circle cx="40" cy="50" r="7"/><circle cx="40" cy="110" r="7"/><circle cx="40" cy="170" r="7"/><circle cx="130" cy="30" r="7"/><circle cx="130" cy="90" r="7"/><circle cx="130" cy="150" r="7"/><circle cx="220" cy="70" r="7"/><circle cx="220" cy="130" r="7"/></g><circle class="d e" cx="290" cy="110" r="13"/></svg>',
+ "app": '<svg viewBox="0 0 320 220" class="sart" aria-hidden="true"><path class="d" d="M20 32h160v78H20zM20 52h160"/><path class="d e" d="M36 82l14 8-14 8M62 98h28"/><path class="d" d="M100 110v26M100 136h60M160 136V110"/><ellipse class="d" cx="240" cy="48" rx="46" ry="14"/><path class="d" d="M194 48v50c0 8 20 14 46 14s46-6 46-14V48M194 74c0 8 20 14 46 14s46-6 46-14"/><path class="d" d="M240 112v34M240 146h-80"/><rect class="d" x="60" y="156" width="100" height="40" rx="6"/><path class="d" d="M76 176h36M124 176h20"/></svg>',
+}
+
+CORE = [
+    ("fas fa-robot", "ai-ml-sol", "AI/ML Solutions", "ai-ml-sol-desc", "Custom AI models, ML pipelines, LLM integration for your applications. Machine Learning, Deep Learning, production deployment."),
+    ("fab fa-laravel", "laravel-backend", "Laravel Backend", "laravel-backend-desc", "Scalable APIs, authentication, enterprise dashboards with Laravel advanced architecture."),
+    ("fas fa-plug", "ai-integration", "AI Integration", "ai-integration-desc", "Seamless AI into existing systems and production environments with clean, scalable architecture."),
+    ("fas fa-server", "custom-apis", "Custom APIs", "custom-apis-desc", "RESTful APIs, real-time systems, microservices with high performance and security."),
+    ("fas fa-cogs", "system-arch", "System Architecture", "system-arch-desc", "Clean architecture consulting, scalable system design and implementation following best practices."),
+    ("fas fa-headset", "tech-consult", "Technical Consulting", "tech-consult-desc", "Expert guidance on AI, backend, system design and optimization strategies."),
+]
+
+
 def build_services():
     out = head("services", "Services — Mohammad Alsharawi",
-               "AI/ML solutions, Laravel backend, AI integration, custom APIs, system architecture and technical consulting from Mohammad Alsharawi.")
+               "Websites, restaurant menus, ERP systems, AI solutions and custom web applications from Mohammad Alsharawi.")
     out += nav("services")
     out += hero("08", "nav-services", "Services", "Professional <em>services</em>", "services-title", "services-hero-desc",
-                "High-quality AI and backend development services for your business.")
-    svc = [
-        ("fas fa-robot", "ai-ml-sol", "AI/ML Solutions", "ai-ml-sol-desc", "Custom AI models, ML pipelines, LLM integration for your applications. Machine Learning, Deep Learning, production deployment."),
-        ("fab fa-laravel", "laravel-backend", "Laravel Backend", "laravel-backend-desc", "Scalable APIs, authentication, enterprise dashboards with Laravel advanced architecture."),
-        ("fas fa-plug", "ai-integration", "AI Integration", "ai-integration-desc", "Seamless AI into existing systems and production environments with clean, scalable architecture."),
-        ("fas fa-server", "custom-apis", "Custom APIs", "custom-apis-desc", "RESTful APIs, real-time systems, microservices with high performance and security."),
-        ("fas fa-cogs", "system-arch", "System Architecture", "system-arch-desc", "Clean architecture consulting, scalable system design and implementation following best practices."),
-        ("fas fa-headset", "tech-consult", "Technical Consulting", "tech-consult-desc", "Expert guidance on AI, backend, system design and optimization strategies."),
-    ]
-    rows = "\n".join(
+                "From personal and corporate websites to ERP systems, AI solutions and custom web applications.")
+    # index of the five categories
+    idx = "\n".join(
+        f'          <li><a href="#{c["motif"]}"><span class="mono">{i + 1:02d}</span><span {L(c["k"] + "-t")}>{c["t"]}</span></a></li>'
+        for i, c in enumerate(SVC_CATS))
+    blocks = ""
+    for i, c in enumerate(SVC_CATS):
+        bl = "\n".join(f'              <li {L(f"{c["k"]}-b{j + 1}")}>{t}</li>' for j, t in enumerate(c["b"]))
+        link = ""
+        if c["link"]:
+            href, lk, lt = c["link"]
+            link = f'\n            <a class="svc__link" href="{href}"><span {L(lk)}>{lt}</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></a>'
+        blocks += f"""
+      <article class="svc svc--{c["motif"]}" id="{c["motif"]}">
+        <div class="wrap svc__grid">
+          <div class="svc__art" data-r="fade">{SVC_ART[c["motif"]]}</div>
+          <div class="svc__body" data-r>
+            <span class="svc__n mono">{i + 1:02d} / 05</span>
+            <h2 class="svc__t"><i class="{c["ic"]}" aria-hidden="true"></i><span {L(c["k"] + "-t")}>{c["t"]}</span></h2>
+            <p class="svc__d" {L(c["k"] + "-d")}>{c["d"]}</p>
+            <ul class="svc__list">
+{bl}
+            </ul>{link}
+          </div>
+        </div>
+      </article>"""
+    core = "\n".join(
         f"""        <div class="service" data-r>
           <span class="service__n">{i + 1:02d}</span>
-          <h2 class="service__t"><i class="{ic}" aria-hidden="true"></i><span {L(k)}>{t}</span></h2>
+          <h3 class="service__t"><i class="{ic}" aria-hidden="true"></i><span {L(k)}>{t}</span></h3>
           <p class="service__d" {L(dk)}>{d}</p>
-        </div>""" for i, (ic, k, t, dk, d) in enumerate(svc))
+        </div>""" for i, (ic, k, t, dk, d) in enumerate(CORE))
     out += f"""
+    <section class="section svc-intro">
+      <div class="wrap">
+        <p class="lede" data-r {L('svc-lede')}>From a personal website to a complete business system: I design and build the whole product, the interface, the backend, the data and the intelligence behind it.</p>
+        <ol class="svc-index" data-r aria-label="Service categories">
+{idx}
+        </ol>
+      </div>
+    </section>
+    <div class="svc-list">{blocks}
+    </div>
     <section class="section">
       <div class="wrap">
-{rows}
+        <h2 class="display display--md" data-r {L('svc-core-title')}>Core engineering capabilities</h2>
+        <p class="lede" data-r {L('svc-core-desc')}>The foundation under every service above.</p>
+{core}
         <div style="margin-top:clamp(3rem,8vh,5rem);text-align:center" data-r>
           <a class="btn btn--solid btn--big" href="contact.html" data-magnetic><i class="fas fa-rocket" aria-hidden="true"></i> <span {L('start-project')}>Start Your Project</span></a>
         </div>
@@ -967,8 +1045,8 @@ def meta(page, lang):
                  "Technical skills of Mohammad Alsharawi: Laravel, PHP, MySQL, REST APIs and Filament on the backend, plus machine learning, deep learning, LLMs, Docker, Git and security."),
       "projects": (f"Projects: Laravel ERP Systems & Web Platforms | {BRAND}",
                    "Project case studies by Mohammad Alsharawi: an advertising ERP, a dual-workspace ERP, Rifad, All New Tech UK and the Digital Art Exhibition for the Ministry of Culture."),
-      "services": (f"Services: Laravel Backend, APIs & AI Integration | {BRAND}",
-                   "Services offered by Mohammad Alsharawi: AI/ML solutions, Laravel backend development, AI integration, custom REST APIs, system architecture and technical consulting."),
+      "services": (f"Services: Websites, ERP, AI & Custom Web Apps | {BRAND}",
+                   "Services by Mohammad Alsharawi: personal and corporate websites, restaurant QR menus, ERP systems, AI solutions and custom Laravel web applications with REST APIs."),
       "volunteers": (f"Volunteering & Leadership | {BRAND}",
                      "Volunteering and leadership experience of Mohammad Alsharawi, including the Digital Arts Project sponsored by the Ministry of Culture and the Emirati Marshals."),
       "contact": (f"Contact {BRAND} | Laravel Backend & AI Projects",
@@ -989,8 +1067,8 @@ def meta(page, lang):
                  "المهارات التقنية لمحمد الشعراوي: Laravel وPHP وMySQL وواجهات REST API وFilament في الـ Backend، إضافة إلى التعلم الآلي والتعلم العميق والنماذج اللغوية وDocker وGit والأمن."),
       "projects": ("المشاريع: أنظمة ERP ومنصات ويب بـ Laravel | محمد الشعراوي",
                    "دراسات حالة لمشاريع محمد الشعراوي: نظام ERP لشركة إعلانات، ونظام ERP بمساحتَي عمل، وريفاد، وAll New Tech UK، ومعرض الفنون الرقمية لوزارة الثقافة."),
-      "services": ("الخدمات: تطوير Laravel وواجهات API ودمج الذكاء الاصطناعي | محمد الشعراوي",
-                   "الخدمات التي يقدمها محمد الشعراوي: حلول الذكاء الاصطناعي والتعلم الآلي، تطوير Laravel Backend، دمج الذكاء الاصطناعي، واجهات REST API مخصصة، هندسة الأنظمة والاستشارات التقنية."),
+      "services": ("الخدمات: مواقع وأنظمة ERP وحلول ذكاء اصطناعي | محمد الشعراوي",
+                   "خدمات محمد الشعراوي: مواقع شخصية ومواقع شركات، قوائم طعام رقمية وQR للمطاعم، أنظمة ERP، حلول الذكاء الاصطناعي وتطبيقات ويب مخصصة بـ Laravel وواجهات REST API."),
       "volunteers": ("العمل التطوعي والقيادة | محمد الشعراوي",
                      "الخبرة التطوعية والقيادية لمحمد الشعراوي، ومنها مشروع الفنون الرقمية برعاية وزارة الثقافة وفرق Emirati Marshals."),
       "contact": ("تواصل مع محمد الشعراوي | مشاريع Laravel والذكاء الاصطناعي",
@@ -1058,17 +1136,17 @@ def jsonld(page, lang):
         graph.append({"@type": "ItemList", "@id": url + "#projects", "itemListElement": items})
         wp["mainEntity"] = {"@id": url + "#projects"}
     if page == "services":
-        keys = [("ai-ml-sol", "AI/ML Solutions"), ("laravel-backend", "Laravel Backend"), ("ai-integration", "AI Integration"),
-                ("custom-apis", "Custom APIs"), ("system-arch", "System Architecture"), ("tech-consult", "Technical Consulting")]
-        descs = {"ai-ml-sol": "Custom AI models, ML pipelines, LLM integration for your applications. Machine Learning, Deep Learning, production deployment.",
-                 "laravel-backend": "Scalable APIs, authentication, enterprise dashboards with Laravel advanced architecture.",
-                 "ai-integration": "Seamless AI into existing systems and production environments with clean, scalable architecture.",
-                 "custom-apis": "RESTful APIs, real-time systems, microservices with high performance and security.",
-                 "system-arch": "Clean architecture consulting, scalable system design and implementation following best practices.",
-                 "tech-consult": "Expert guidance on AI, backend, system design and optimization strategies."}
-        items = [{"@type": "ListItem", "position": i + 1, "item": {
-            "@type": "Service", "name": AR[k] if lang == "ar" else n, "description": AR[k + "-desc"] if lang == "ar" else descs[k],
-            "provider": {"@id": SITE + "/#person"}, "inLanguage": lang}} for i, (k, n) in enumerate(keys)]
+        items = []
+        for i, c in enumerate(SVC_CATS):
+            items.append({"@type": "ListItem", "position": i + 1, "item": {
+                "@type": "Service", "name": AR[c["k"] + "-t"] if lang == "ar" else c["t"].replace("&amp;", "&"),
+                "description": AR[c["k"] + "-d"] if lang == "ar" else c["d"],
+                "url": url + "#" + c["motif"], "serviceType": c["t"],
+                "provider": {"@id": SITE + "/#person"}, "inLanguage": lang}})
+        for ic, k, t, dk, d in CORE:
+            items.append({"@type": "ListItem", "position": len(items) + 1, "item": {
+                "@type": "Service", "name": AR[k] if lang == "ar" else t, "description": AR[dk] if lang == "ar" else d,
+                "provider": {"@id": SITE + "/#person"}, "inLanguage": lang}})
         graph.append({"@type": "ItemList", "@id": url + "#services", "itemListElement": items})
         wp["mainEntity"] = {"@id": url + "#services"}
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))

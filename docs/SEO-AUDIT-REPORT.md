@@ -86,3 +86,6 @@ Each article: unique title/description, one `<h1>`, code samples, link back to r
 - Arabic pages mix Arabic UI/descriptions with English technical names, project names and certificate titles (intentional).
 - Certificate images contain text that is not machine-readable by search engines; their descriptions are on the page.
 - `lastmod` in the sitemap comes from git history; keep it honest (only change when content changes).
+
+## 9. Update — Services expansion
+`services.html` / `ar/services.html` now present five categories (personal & corporate websites, restaurant digital solutions, ERP & business systems, AI-powered solutions, custom web applications) with anchors (`#web`, `#menu`, `#erp`, `#ai`, `#app`), followed by the six original core capabilities. Titles, descriptions and the `Service` ItemList JSON-LD were updated in English and Arabic. Only the ERP offering is backed by published case studies; restaurant, website and RAG items are described as offered services, not as past projects. Add real examples to `projects` when they exist.

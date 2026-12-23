@@ -760,3 +760,52 @@ html[lang="ar"] .display, html[lang="ar"] .manifesto, html[lang="ar"] .tl__big {
 
 /* long descriptive lines stay in the body face, not mono caps */
 .hero__role .mono { font-family: var(--f-body); font-size: .95rem; letter-spacing: 0; text-transform: none; }
+
+/* 18 — SERVICES: five categories ----------------------------------------------- */
+.svc-intro { padding-block-end: clamp(1rem, 4vh, 2.5rem); }
+.svc-intro .lede { max-width: 56ch; margin-bottom: clamp(1.6rem, 4vh, 2.6rem); }
+.svc-index { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.svc-index a { display: inline-flex; gap: .7rem; align-items: baseline; padding: .65rem 1.05rem; border: 1px solid var(--line-strong); border-radius: 999px; font-size: .9rem; transition: border-color .4s var(--ease), color .4s var(--ease), background .4s var(--ease); }
+.svc-index a .mono { font-size: .68rem; color: var(--signal); letter-spacing: .1em; }
+.svc-index a:hover, .svc-index a:focus-visible { border-color: var(--signal); background: rgba(75, 227, 255, .06); }
+
+.svc { position: relative; padding-block: clamp(3rem, 9vh, 6rem); border-top: 1px solid var(--line); overflow: hidden; scroll-margin-top: calc(var(--nav-h) + 1rem); }
+.svc::before { content: ""; position: absolute; inset: auto -10% -40% auto; width: 60vw; height: 60vw; max-width: 760px; max-height: 760px; border-radius: 50%; background: radial-gradient(closest-side, var(--glow, rgba(75, 227, 255, .10)), transparent); pointer-events: none; }
+.svc--menu, .svc--ai { --glow: rgba(255, 122, 69, .10); }
+.svc__grid { display: grid; gap: clamp(1.8rem, 5vw, 4.5rem); align-items: center; position: relative; }
+.svc__art { max-width: 460px; width: 100%; justify-self: center; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(160deg, rgba(236, 232, 223, .035), transparent 60%); }
+.sart { width: 100%; height: auto; display: block; overflow: visible; }
+.sart .d, .sart .f, .sart .e { fill: none; stroke: var(--line-strong); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 700; stroke-dashoffset: 700; transition: stroke-dashoffset 2.2s var(--ease) .15s; }
+.sart .f { fill: rgba(236, 232, 223, .18); stroke: none; stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0; transition: opacity .8s ease 1s; }
+.sart .e { stroke: var(--signal); filter: drop-shadow(0 0 5px rgba(75, 227, 255, .55)); }
+.svc--menu .sart .e, .svc--ai .sart .e { stroke: var(--ember); filter: drop-shadow(0 0 5px rgba(255, 122, 69, .55)); }
+.sart g.f circle { fill: var(--signal); }
+.svc__art.is-in .sart .d, .svc__art.is-in .sart .e { stroke-dashoffset: 0; }
+.svc__art.is-in .sart .f { opacity: 1; }
+.no-js .sart .d, .no-js .sart .e, .no-motion .sart .d, .no-motion .sart .e { stroke-dashoffset: 0; transition: none; }
+.no-js .sart .f, .no-motion .sart .f { opacity: 1; transition: none; }
+.svc--ai .sart .d { stroke-dasharray: 260; stroke-dashoffset: 260; }
+.svc--ai .svc__art.is-in .sart .d { stroke-dashoffset: 0; }
+
+.svc__n { color: var(--signal); font-size: .72rem; letter-spacing: .14em; display: block; margin-bottom: .9rem; }
+.svc__t { font-size: clamp(1.6rem, 1.1rem + 2vw, 2.6rem); line-height: 1.12; letter-spacing: -.025em; display: flex; gap: .9rem; align-items: flex-start; }
+.svc__t i { font-size: .6em; color: var(--signal); margin-top: .5em; }
+.svc--menu .svc__t i, .svc--ai .svc__t i { color: var(--ember); }
+html[lang="ar"] .svc__t { font-family: var(--f-arabic); font-weight: 700; letter-spacing: 0; line-height: 1.4; }
+.svc__d { color: var(--mute); max-width: 56ch; margin-top: 1rem; }
+.svc__list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .1rem; max-width: 56ch; }
+.svc__list li { padding: .6rem 0 .6rem 1.5rem; border-bottom: 1px solid var(--line); position: relative; font-size: .95rem; }
+.svc__list li::before { content: ""; position: absolute; inset-inline-start: 0; top: 1.05rem; width: .7rem; height: 1px; background: var(--signal); }
+.svc--menu .svc__list li::before, .svc--ai .svc__list li::before { background: var(--ember); }
+.svc__link { display: inline-flex; gap: .6rem; align-items: center; margin-top: 1.6rem; color: var(--signal); font-weight: 600; font-size: .92rem; }
+.svc__link i { transition: transform .4s var(--ease); }
+.svc__link:hover i { transform: translateX(4px); }
+html[dir="rtl"] .svc__link i { transform: scaleX(-1); }
+html[dir="rtl"] .svc__link:hover i { transform: scaleX(-1) translateX(4px); }
+
+@media (min-width: 900px) {
+  .svc__grid { grid-template-columns: 1fr 1.05fr; }
+  .svc:nth-child(even) .svc__art { order: 2; }
+  .svc--erp .svc__art, .svc--app .svc__art { max-width: 520px; }
+}
+@media (max-width: 899px) { .svc__art { max-width: 380px; } }
